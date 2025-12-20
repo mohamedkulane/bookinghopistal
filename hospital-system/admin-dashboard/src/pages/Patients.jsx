@@ -69,35 +69,35 @@ const Patients = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-admin-blue"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#16C79A]"></div>
       </div>
     );
   }
 
   return (
-    <div className="p-6">
+    <div className="p-6 bg-gradient-to-br from-[#19456B] to-[#0d2c4a] min-h-screen">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">Patients Management</h1>
-        <p className="text-gray-600 mt-2">Manage and monitor all patient records</p>
+        <h1 className="text-3xl font-bold text-white">Patients Management</h1>
+        <p className="text-[#16C79A]/80 mt-2">Manage and monitor all patient records</p>
       </div>
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        <div className="card bg-gradient-to-r from-blue-500 to-blue-600 text-white">
+        <div className="bg-gradient-to-br from-[#16C79A] to-[#11698E] text-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-blue-100">Total Patients</p>
+              <p className="text-white/80">Total Patients</p>
               <h3 className="text-2xl font-bold mt-2">{patients.length}</h3>
             </div>
             <FaUser className="text-3xl opacity-80" />
           </div>
         </div>
 
-        <div className="card bg-gradient-to-r from-green-500 to-green-600 text-white">
+        <div className="bg-gradient-to-br from-green-500 to-green-600 text-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-green-100">Active Today</p>
+              <p className="text-white/80">Active Today</p>
               <h3 className="text-2xl font-bold mt-2">
                 {patients.filter(p => {
                   const today = new Date().toISOString().split('T')[0];
@@ -109,10 +109,10 @@ const Patients = () => {
           </div>
         </div>
 
-        <div className="card bg-gradient-to-r from-purple-500 to-purple-600 text-white">
+        <div className="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-purple-100">New This Month</p>
+              <p className="text-white/80">New This Month</p>
               <h3 className="text-2xl font-bold mt-2">
                 {patients.filter(p => {
                   const month = new Date().getMonth();
@@ -126,10 +126,10 @@ const Patients = () => {
           </div>
         </div>
 
-        <div className="card bg-gradient-to-r from-yellow-500 to-yellow-600 text-white">
+        <div className="bg-gradient-to-br from-yellow-500 to-yellow-600 text-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-yellow-100">Appointments</p>
+              <p className="text-white/80">Appointments</p>
               <h3 className="text-2xl font-bold mt-2">
                 {patients.reduce((acc, patient) => acc + (patient.appointmentCount || 0), 0)}
               </h3>
@@ -140,16 +140,16 @@ const Patients = () => {
       </div>
 
       {/* Filters */}
-      <div className="card mb-6">
+      <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl p-6 mb-6 shadow-xl">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="label">Search Patients</label>
+            <label className="label text-[#16C79A]/80">Search Patients</label>
             <div className="relative">
-              <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+              <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#16C79A]/60" />
               <input
                 type="text"
                 placeholder="Search by name, email, or phone..."
-                className="input pl-10"
+                className="w-full pl-10 pr-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -157,96 +157,94 @@ const Patients = () => {
           </div>
 
           <div>
-            <label className="label">Status</label>
+            <label className="label text-[#16C79A]/80">Status</label>
             <div className="relative">
-              <FaFilter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+              <FaFilter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#16C79A]/60" />
               <select
-                className="input pl-10"
+                className="w-full pl-10 pr-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
               >
-                <option value="all">All Status</option>
-                <option value="active">Active</option>
-                <option value="inactive">Inactive</option>
+                <option value="all" className="bg-[#0d2c4a]">All Status</option>
+                <option value="active" className="bg-[#0d2c4a]">Active</option>
+                <option value="inactive" className="bg-[#0d2c4a]">Inactive</option>
               </select>
             </div>
           </div>
 
           <div>
-            <label className="label">Sort By</label>
-            <select className="input">
-              <option>Newest First</option>
-              <option>Oldest First</option>
-              <option>Name (A-Z)</option>
-              <option>Name (Z-A)</option>
+            <label className="label text-[#16C79A]/80">Sort By</label>
+            <select className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]">
+              <option className="bg-[#0d2c4a]">Newest First</option>
+              <option className="bg-[#0d2c4a]">Oldest First</option>
+              <option className="bg-[#0d2c4a]">Name (A-Z)</option>
+              <option className="bg-[#0d2c4a]">Name (Z-A)</option>
             </select>
           </div>
         </div>
       </div>
 
       {/* Patients Table */}
-      <div className="card">
+      <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b">
-                <th className="text-left py-3 px-4 text-gray-600 font-medium">Patient</th>
-                <th className="text-left py-3 px-4 text-gray-600 font-medium">Contact</th>
-                <th className="text-left py-3 px-4 text-gray-600 font-medium">Account Info</th>
-                <th className="text-left py-3 px-4 text-gray-600 font-medium">Actions</th>
+              <tr className="bg-gradient-to-r from-[#11698E]/20 to-[#19456B]/20 border-b border-[#16C79A]/20">
+                <th className="text-left py-4 px-6 text-[#16C79A] font-medium">Patient</th>
+                <th className="text-left py-4 px-6 text-[#16C79A] font-medium">Contact</th>
+                <th className="text-left py-4 px-6 text-[#16C79A] font-medium">Account Info</th>
+                <th className="text-left py-4 px-6 text-[#16C79A] font-medium">Actions</th>
               </tr>
             </thead>
             <tbody>
               {currentPatients.map((patient) => (
-                <tr key={patient._id} className="border-b hover:bg-gray-50">
-                  <td className="py-4 px-4">
+                <tr key={patient._id} className="border-b border-[#16C79A]/10 hover:bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 transition-all duration-300">
+                  <td className="py-4 px-6">
                     <div className="flex items-center gap-3">
-                      <img
-                        src={`https://ui-avatars.com/api/?name=${patient.name}&background=0ea5e9&color=fff&size=48`}
-                        alt={patient.name}
-                        className="w-10 h-10 rounded-full"
-                      />
+                      <div className="w-12 h-12 bg-gradient-to-br from-[#16C79A] to-[#11698E] rounded-full flex items-center justify-center text-white font-bold">
+                        {patient.name?.charAt(0).toUpperCase()}
+                      </div>
                       <div>
-                        <p className="font-medium">{patient.name}</p>
-                        <p className="text-sm text-gray-500">ID: {patient._id?.slice(-8)}</p>
+                        <p className="font-medium text-white">{patient.name}</p>
+                        <p className="text-sm text-[#16C79A]/70">ID: {patient._id?.slice(-8)}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="py-4 px-4">
+                  <td className="py-4 px-6">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <FaEnvelope className="text-gray-400 text-sm" />
-                        <span className="text-sm">{patient.email}</span>
+                        <FaEnvelope className="text-[#16C79A]/60 text-sm" />
+                        <span className="text-sm text-white">{patient.email}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <FaPhone className="text-gray-400 text-sm" />
-                        <span className="text-sm">{patient.phone || 'N/A'}</span>
+                        <FaPhone className="text-[#16C79A]/60 text-sm" />
+                        <span className="text-sm text-white">{patient.phone || 'N/A'}</span>
                       </div>
                     </div>
                   </td>
-                  <td className="py-4 px-4">
+                  <td className="py-4 px-6">
                     <div className="space-y-1">
                       <div className="text-sm">
-                        <span className="text-gray-500">Created: </span>
-                        <span className="font-medium">{formatDate(patient.createdAt)}</span>
+                        <span className="text-[#16C79A]/80">Created: </span>
+                        <span className="font-medium text-white">{formatDate(patient.createdAt)}</span>
                       </div>
                       <div className="text-sm">
-                        <span className="text-gray-500">Status: </span>
-                        <span className="badge badge-success">Active</span>
+                        <span className="text-[#16C79A]/80">Status: </span>
+                        <span className="px-2 py-1 rounded-full bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 text-[#16C79A] text-xs font-medium">Active</span>
                       </div>
                     </div>
                   </td>
-                  <td className="py-4 px-4">
+                  <td className="py-4 px-6">
                     <div className="flex gap-2">
-                      <button className="p-2 text-blue-600 hover:bg-blue-50 rounded">
+                      <button className="p-2 text-[#16C79A] hover:bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 rounded-lg transition-all duration-300">
                         <FaEye />
                       </button>
-                      <button className="p-2 text-green-600 hover:bg-green-50 rounded">
+                      <button className="p-2 text-green-500 hover:bg-green-500/20 rounded-lg transition-all duration-300">
                         <FaEdit />
                       </button>
                       <button
                         onClick={() => handleDelete(patient._id)}
-                        className="p-2 text-red-600 hover:bg-red-50 rounded"
+                        className="p-2 text-red-500 hover:bg-red-500/20 rounded-lg transition-all duration-300"
                       >
                         <FaTrash />
                       </button>
@@ -260,24 +258,24 @@ const Patients = () => {
 
         {currentPatients.length === 0 && (
           <div className="text-center py-12">
-            <FaUser className="text-5xl text-gray-300 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-gray-700">No patients found</h3>
-            <p className="text-gray-500">Try adjusting your search criteria</p>
+            <FaUser className="text-5xl text-[#16C79A]/30 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold text-white">No patients found</h3>
+            <p className="text-[#16C79A]/70">Try adjusting your search criteria</p>
           </div>
         )}
 
         {/* Pagination */}
         {filteredPatients.length > patientsPerPage && (
-          <div className="mt-6 pt-6 border-t border-gray-200">
-            <div className="flex items-center justify-between">
-              <div className="text-sm text-gray-500">
+          <div className="mt-6 pt-6 border-t border-[#16C79A]/20 px-6 pb-6">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="text-sm text-[#16C79A]/80">
                 Showing {indexOfFirstPatient + 1} to {Math.min(indexOfLastPatient, filteredPatients.length)} of {filteredPatients.length} patients
               </div>
               <div className="flex gap-2">
                 <button
                   onClick={() => paginate(currentPage - 1)}
                   disabled={currentPage === 1}
-                  className="px-3 py-1 border rounded disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-3 py-1 border border-[#16C79A]/30 rounded-lg text-[#16C79A] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 transition-all"
                 >
                   Previous
                 </button>
@@ -285,7 +283,11 @@ const Patients = () => {
                   <button
                     key={number}
                     onClick={() => paginate(number)}
-                    className={`px-3 py-1 border rounded ${currentPage === number ? 'bg-admin-blue text-white' : ''}`}
+                    className={`px-3 py-1 border rounded-lg transition-all ${
+                      currentPage === number 
+                        ? 'bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white border-transparent' 
+                        : 'border-[#16C79A]/30 text-[#16C79A] hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10'
+                    }`}
                   >
                     {number}
                   </button>
@@ -293,7 +295,7 @@ const Patients = () => {
                 <button
                   onClick={() => paginate(currentPage + 1)}
                   disabled={currentPage === totalPages}
-                  className="px-3 py-1 border rounded disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-3 py-1 border border-[#16C79A]/30 rounded-lg text-[#16C79A] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 transition-all"
                 >
                   Next
                 </button>

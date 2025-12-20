@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react'
 import { 
   Bell, BellOff, CheckCircle, XCircle, Calendar, Clock, 
   User, MessageSquare, Trash2, CheckCheck, Filter, 
-  BellRing, AlertCircle, Info, ArrowRight, RefreshCw
+  BellRing, AlertCircle, Info, ArrowRight, RefreshCw,
+  Settings, Activity, AlertTriangle
 } from 'lucide-react'
 import { formatDistanceToNow } from 'date-fns'
 import { notificationService } from '../services/notificationService'
@@ -12,7 +13,7 @@ import { toast } from 'react-toastify'
 
 const Notifications = () => {
   const [notifications, setNotifications] = useState([])
-  const [filter, setFilter] = useState('all') // all, unread, read
+  const [filter, setFilter] = useState('all')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
@@ -28,7 +29,6 @@ const Notifications = () => {
       setLoading(true)
       setError(null)
       
-      // Build query params based on filter
       const params = {}
       if (filter === 'unread') {
         params.unreadOnly = true
@@ -36,10 +36,8 @@ const Notifications = () => {
         params.readOnly = true
       }
 
-      // Fetch notifications from API
       const response = await notificationService.getNotifications(params)
       
-      // Handle different response formats
       let notificationsData = []
       if (Array.isArray(response)) {
         notificationsData = response
@@ -48,11 +46,9 @@ const Notifications = () => {
       } else if (response && response.notifications) {
         notificationsData = response.notifications
       } else {
-        // If API returns different structure, adapt it
         notificationsData = response || []
       }
 
-      // Ensure each notification has required fields
       const formattedNotifications = notificationsData.map(notification => ({
         id: notification._id || notification.id,
         title: notification.title || 'Notification',
@@ -69,7 +65,6 @@ const Notifications = () => {
     } catch (error) {
       console.error('Error fetching notifications:', error)
       setError('Failed to load notifications. Please try again.')
-      // Fallback to empty array
       setNotifications([])
     } finally {
       setLoading(false)
@@ -82,7 +77,6 @@ const Notifications = () => {
       setUnreadCount(response.unreadCount || 0)
     } catch (error) {
       console.error('Error fetching unread count:', error)
-      // Calculate from local notifications if API fails
       const unread = notifications.filter(n => !n.isRead).length
       setUnreadCount(unread)
     }
@@ -92,12 +86,10 @@ const Notifications = () => {
     try {
       await notificationService.markAsRead(notificationId)
       
-      // Update local state
       setNotifications(prev => 
         prev.map(n => n.id === notificationId ? { ...n, isRead: true } : n)
       )
       
-      // Update unread count
       setUnreadCount(prev => Math.max(0, prev - 1))
       
       toast.success('Notification marked as read')
@@ -105,7 +97,6 @@ const Notifications = () => {
       console.error('Error marking as read:', error)
       toast.error('Failed to mark as read')
       
-      // Fallback: Update locally if API fails
       setNotifications(prev => 
         prev.map(n => n.id === notificationId ? { ...n, isRead: true } : n)
       )
@@ -117,12 +108,10 @@ const Notifications = () => {
     try {
       await notificationService.markAllAsRead()
       
-      // Update all notifications to read
       setNotifications(prev => 
         prev.map(n => ({ ...n, isRead: true }))
       )
       
-      // Reset unread count
       setUnreadCount(0)
       
       toast.success('All notifications marked as read')
@@ -130,7 +119,6 @@ const Notifications = () => {
       console.error('Error marking all as read:', error)
       toast.error('Failed to mark all as read')
       
-      // Fallback: Update locally
       setNotifications(prev => 
         prev.map(n => ({ ...n, isRead: true }))
       )
@@ -142,13 +130,11 @@ const Notifications = () => {
     try {
       await notificationService.deleteNotification(notificationId)
       
-      // Remove from local state
       const notificationToDelete = notifications.find(n => n.id === notificationId)
       const wasUnread = notificationToDelete?.isRead === false
       
       setNotifications(prev => prev.filter(n => n.id !== notificationId))
       
-      // Update unread count if needed
       if (wasUnread) {
         setUnreadCount(prev => Math.max(0, prev - 1))
       }
@@ -158,7 +144,6 @@ const Notifications = () => {
       console.error('Error deleting notification:', error)
       toast.error('Failed to delete notification')
       
-      // Fallback: Delete locally
       const notificationToDelete = notifications.find(n => n.id === notificationId)
       const wasUnread = notificationToDelete?.isRead === false
       
@@ -173,7 +158,6 @@ const Notifications = () => {
     try {
       await notificationService.clearAllNotifications()
       
-      // Clear all notifications
       setNotifications([])
       setUnreadCount(0)
       setShowDeleteConfirm(false)
@@ -183,7 +167,6 @@ const Notifications = () => {
       console.error('Error clearing notifications:', error)
       toast.error('Failed to clear notifications')
       
-      // Fallback: Clear locally
       setNotifications([])
       setUnreadCount(0)
       setShowDeleteConfirm(false)
@@ -191,27 +174,21 @@ const Notifications = () => {
   }
 
   const handleNotificationClick = async (notification) => {
-    // Mark as read if unread
     if (!notification.isRead) {
       await markAsRead(notification.id)
     }
 
-    // Handle navigation based on notification type and data
     if (notification.type === 'appointment' && notification.data?.appointmentId) {
       window.location.href = `/appointments?id=${notification.data.appointmentId}`
     }
     
-    // For other types, you could open a modal or navigate to different pages
     switch (notification.type) {
       case 'reminder':
-        // Navigate to schedule or appointments
         window.location.href = '/schedule'
         break
       case 'system':
-        // Stay on notifications page or show more details
         break
       default:
-        // Do nothing
         break
     }
   }
@@ -237,13 +214,26 @@ const Notifications = () => {
   const getNotificationColor = (type) => {
     switch (type) {
       case 'appointment':
-        return 'bg-blue-100 text-blue-600'
+        return 'bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20'
       case 'reminder':
-        return 'bg-yellow-100 text-yellow-600'
+        return 'bg-gradient-to-r from-yellow-500/20 to-amber-500/20'
       case 'system':
-        return 'bg-purple-100 text-purple-600'
+        return 'bg-gradient-to-r from-purple-500/20 to-purple-600/20'
       default:
-        return 'bg-gray-100 text-gray-600'
+        return 'bg-gradient-to-r from-gray-500/20 to-gray-600/20'
+    }
+  }
+
+  const getNotificationIconColor = (type) => {
+    switch (type) {
+      case 'appointment':
+        return 'text-[#16C79A]'
+      case 'reminder':
+        return 'text-yellow-500'
+      case 'system':
+        return 'text-purple-500'
+      default:
+        return 'text-gray-500'
     }
   }
 
@@ -254,10 +244,9 @@ const Notifications = () => {
           <button
             onClick={(e) => {
               e.stopPropagation()
-              // Navigate to appointment approval
               window.location.href = `/appointments?action=approve&id=${notification.data?.appointmentId}`
             }}
-            className="px-3 py-1 bg-green-100 text-green-800 rounded-lg text-sm hover:bg-green-200"
+            className="px-3 py-1 bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 text-[#16C79A] rounded-lg text-sm hover:from-[#16C79A]/30 hover:to-[#11698E]/30 transition-all duration-300"
           >
             Approve
           </button>
@@ -266,7 +255,7 @@ const Notifications = () => {
               e.stopPropagation()
               window.location.href = `/appointments?id=${notification.data?.appointmentId}`
             }}
-            className="px-3 py-1 border border-blue-600 text-blue-600 rounded-lg text-sm hover:bg-blue-50"
+            className="px-3 py-1 border border-[#16C79A] text-[#16C79A] rounded-lg text-sm hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 transition-all duration-300"
           >
             View Details
           </button>
@@ -279,11 +268,11 @@ const Notifications = () => {
   if (loading) return <LoadingSpinner />
 
   return (
-    <div className="p-6">
+    <div className="p-6 bg-gradient-to-br from-[#19456B] to-[#0d2c4a] min-h-screen">
       <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Notifications</h1>
-          <p className="text-gray-500">
+          <h1 className="text-3xl font-bold text-white">Notifications</h1>
+          <p className="text-[#16C79A]/80">
             {unreadCount > 0 
               ? `${unreadCount} unread notification${unreadCount !== 1 ? 's' : ''}`
               : 'All caught up!'
@@ -294,39 +283,34 @@ const Notifications = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={refreshNotifications}
-            className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
+            className="flex items-center gap-2 px-4 py-2 border border-[#16C79A]/30 text-[#16C79A] rounded-xl hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 transition-all duration-300"
             title="Refresh notifications"
           >
             <RefreshCw className="h-4 w-4" />
             Refresh
           </button>
           
-          <div className="flex bg-gray-100 rounded-lg p-1">
-            <button
-              onClick={() => setFilter('all')}
-              className={`px-4 py-2 rounded ${filter === 'all' ? 'bg-white shadow' : 'hover:bg-gray-200'}`}
-            >
-              All
-            </button>
-            <button
-              onClick={() => setFilter('unread')}
-              className={`px-4 py-2 rounded ${filter === 'unread' ? 'bg-white shadow' : 'hover:bg-gray-200'}`}
-            >
-              Unread
-            </button>
-            <button
-              onClick={() => setFilter('read')}
-              className={`px-4 py-2 rounded ${filter === 'read' ? 'bg-white shadow' : 'hover:bg-gray-200'}`}
-            >
-              Read
-            </button>
+          <div className="flex bg-gradient-to-r from-[#11698E]/20 to-[#19456B]/20 rounded-xl p-1 border border-[#16C79A]/20">
+            {['all', 'unread', 'read'].map((filterType) => (
+              <button
+                key={filterType}
+                onClick={() => setFilter(filterType)}
+                className={`px-4 py-2 rounded-lg capitalize transition-all duration-300 ${
+                  filter === filterType
+                    ? 'bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white shadow-lg'
+                    : 'text-[#16C79A] hover:text-white'
+                }`}
+              >
+                {filterType}
+              </button>
+            ))}
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={markAllAsRead}
               disabled={unreadCount === 0}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white rounded-xl hover:opacity-90 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <CheckCheck className="h-4 w-4" />
               Mark All Read
@@ -335,7 +319,7 @@ const Notifications = () => {
             <button
               onClick={() => setShowDeleteConfirm(true)}
               disabled={notifications.length === 0}
-              className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-red-500 to-red-600 text-white rounded-xl hover:opacity-90 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Trash2 className="h-4 w-4" />
               Clear All
@@ -344,23 +328,23 @@ const Notifications = () => {
         </div>
       </div>
 
-      {/* Error Message */}
       {error && (
-        <ErrorMessage 
-          message={error} 
-          type="error"
-          onDismiss={() => setError(null)}
-          className="mb-6"
-        />
+        <div className="mb-6">
+          <ErrorMessage 
+            message={error} 
+            type="error"
+            onDismiss={() => setError(null)}
+          />
+        </div>
       )}
 
       {/* Notifications List */}
-      <div className="bg-white rounded-lg shadow">
+      <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-xl">
         {notifications.length === 0 ? (
           <div className="text-center py-12">
-            <BellOff className="h-16 w-16 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-gray-500">No notifications</h3>
-            <p className="text-gray-400">
+            <BellOff className="h-16 w-16 text-[#16C79A]/30 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold text-white">No notifications</h3>
+            <p className="text-[#16C79A]/70">
               {filter !== 'all' 
                 ? `No ${filter} notifications found` 
                 : 'You\'re all caught up! No notifications yet.'
@@ -369,45 +353,45 @@ const Notifications = () => {
             {filter !== 'all' && (
               <button
                 onClick={() => setFilter('all')}
-                className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                className="mt-4 px-4 py-2 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white rounded-xl hover:opacity-90 transition-all duration-300"
               >
                 View All Notifications
               </button>
             )}
           </div>
         ) : (
-          <div className="divide-y">
+          <div className="divide-y divide-[#16C79A]/20">
             {notifications.map(notification => {
               const Icon = getNotificationIcon(notification.type)
               
               return (
                 <div
                   key={notification.id}
-                  className={`p-4 hover:bg-gray-50 cursor-pointer transition-colors ${
-                    !notification.isRead ? 'bg-blue-50' : ''
+                  className={`p-6 hover:bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 cursor-pointer transition-all duration-300 ${
+                    !notification.isRead ? 'bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10' : ''
                   }`}
                   onClick={() => handleNotificationClick(notification)}
                 >
                   <div className="flex gap-4">
                     {/* Icon */}
-                    <div className={`p-3 rounded-full ${getNotificationColor(notification.type)}`}>
-                      <Icon className="h-5 w-5" />
+                    <div className={`p-3 rounded-xl ${getNotificationColor(notification.type)}`}>
+                      <Icon className={`h-6 w-6 ${getNotificationIconColor(notification.type)}`} />
                     </div>
 
                     {/* Content */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between">
                         <div>
-                          <h3 className="font-semibold">{notification.title}</h3>
-                          <p className="text-gray-600 mt-1">{notification.message}</p>
+                          <h3 className="font-semibold text-white">{notification.title}</h3>
+                          <p className="text-[#16C79A]/80 mt-1">{notification.message}</p>
                           
                           <div className="flex items-center gap-4 mt-2">
-                            <span className="text-sm text-gray-500">
+                            <span className="text-sm text-[#16C79A]/60">
                               {formatDistanceToNow(notification.createdAt, { addSuffix: true })}
                             </span>
                             
                             {!notification.isRead && (
-                              <span className="inline-flex items-center gap-1 px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs">
+                              <span className="inline-flex items-center gap-1 px-2 py-1 bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 text-[#16C79A] rounded-full text-xs">
                                 <BellRing className="h-3 w-3" />
                                 New
                               </span>
@@ -423,7 +407,7 @@ const Notifications = () => {
                                 e.stopPropagation()
                                 markAsRead(notification.id)
                               }}
-                              className="p-1 text-green-600 hover:bg-green-50 rounded-lg"
+                              className="p-1 text-[#16C79A] hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 rounded-lg transition-all duration-300"
                               title="Mark as read"
                             >
                               <CheckCircle className="h-5 w-5" />
@@ -435,7 +419,7 @@ const Notifications = () => {
                               e.stopPropagation()
                               deleteNotification(notification.id)
                             }}
-                            className="p-1 text-red-600 hover:bg-red-50 rounded-lg"
+                            className="p-1 text-red-500 hover:bg-red-500/20 rounded-lg transition-all duration-300"
                             title="Delete"
                           >
                             <Trash2 className="h-5 w-5" />
@@ -455,69 +439,80 @@ const Notifications = () => {
       </div>
 
       {/* Notification Settings */}
-      <div className="mt-8 bg-white rounded-lg shadow p-6">
-        <h2 className="text-xl font-semibold mb-4">Notification Settings</h2>
+      <div className="mt-8 bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-xl p-6">
+        <div className="flex items-center gap-3 mb-6">
+          <Settings className="h-6 w-6 text-[#16C79A]" />
+          <h2 className="text-xl font-semibold text-white">Notification Settings</h2>
+        </div>
         
         <div className="space-y-4">
-          <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 rounded-xl border border-[#16C79A]/20">
             <div className="flex items-center gap-3">
-              <Bell className="h-5 w-5 text-blue-600" />
+              <div className="p-2 rounded-lg bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20">
+                <Bell className="h-5 w-5 text-[#16C79A]" />
+              </div>
               <div>
-                <p className="font-medium">Appointment Notifications</p>
-                <p className="text-sm text-gray-500">Receive alerts for new appointments</p>
+                <p className="font-medium text-white">Appointment Notifications</p>
+                <p className="text-sm text-[#16C79A]/80">Receive alerts for new appointments</p>
               </div>
             </div>
             <label className="relative inline-flex items-center cursor-pointer">
               <input type="checkbox" className="sr-only peer" defaultChecked />
-              <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              <div className="w-11 h-6 bg-[#0d2c4a] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#16C79A] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#16C79A]"></div>
             </label>
           </div>
 
-          <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 rounded-xl border border-[#16C79A]/20">
             <div className="flex items-center gap-3">
-              <Clock className="h-5 w-5 text-yellow-600" />
+              <div className="p-2 rounded-lg bg-gradient-to-r from-yellow-500/20 to-amber-500/20">
+                <Clock className="h-5 w-5 text-yellow-500" />
+              </div>
               <div>
-                <p className="font-medium">Reminder Notifications</p>
-                <p className="text-sm text-gray-500">Receive appointment reminders</p>
+                <p className="font-medium text-white">Reminder Notifications</p>
+                <p className="text-sm text-[#16C79A]/80">Receive appointment reminders</p>
               </div>
             </div>
             <label className="relative inline-flex items-center cursor-pointer">
               <input type="checkbox" className="sr-only peer" defaultChecked />
-              <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              <div className="w-11 h-6 bg-[#0d2c4a] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#16C79A] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#16C79A]"></div>
             </label>
           </div>
 
-          <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 rounded-xl border border-[#16C79A]/20">
             <div className="flex items-center gap-3">
-              <MessageSquare className="h-5 w-5 text-purple-600" />
+              <div className="p-2 rounded-lg bg-gradient-to-r from-purple-500/20 to-purple-600/20">
+                <Activity className="h-5 w-5 text-purple-500" />
+              </div>
               <div>
-                <p className="font-medium">System Notifications</p>
-                <p className="text-sm text-gray-500">Receive system updates and announcements</p>
+                <p className="font-medium text-white">System Notifications</p>
+                <p className="text-sm text-[#16C79A]/80">Receive system updates and announcements</p>
               </div>
             </div>
             <label className="relative inline-flex items-center cursor-pointer">
               <input type="checkbox" className="sr-only peer" defaultChecked />
-              <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              <div className="w-11 h-6 bg-[#0d2c4a] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#16C79A] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#16C79A]"></div>
             </label>
           </div>
 
-          <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 rounded-xl border border-[#16C79A]/20">
             <div className="flex items-center gap-3">
-              <BellRing className="h-5 w-5 text-green-600" />
+              <div className="p-2 rounded-lg bg-gradient-to-r from-green-500/20 to-emerald-500/20">
+                <BellRing className="h-5 w-5 text-green-500" />
+              </div>
               <div>
-                <p className="font-medium">Push Notifications</p>
-                <p className="text-sm text-gray-500">Receive push notifications on your device</p>
+                <p className="font-medium text-white">Push Notifications</p>
+                <p className="text-sm text-[#16C79A]/80">Receive push notifications on your device</p>
               </div>
             </div>
             <label className="relative inline-flex items-center cursor-pointer">
               <input type="checkbox" className="sr-only peer" />
-              <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              <div className="w-11 h-6 bg-[#0d2c4a] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#16C79A] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#16C79A]"></div>
             </label>
           </div>
         </div>
 
         <div className="mt-6">
-          <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+          <button className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white rounded-xl hover:opacity-90 transition-all duration-300">
             Save Settings
             <ArrowRight className="h-4 w-4" />
           </button>
@@ -526,14 +521,14 @@ const Notifications = () => {
 
       {/* Delete Confirmation Modal */}
       {showDeleteConfirm && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-2xl max-w-md w-full p-6">
             <div className="text-center mb-6">
-              <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
-                <AlertCircle className="h-6 w-6 text-red-600" />
+              <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-gradient-to-r from-red-500/20 to-red-600/20 mb-4">
+                <AlertTriangle className="h-6 w-6 text-red-400" />
               </div>
-              <h3 className="text-lg font-bold mb-2">Clear All Notifications</h3>
-              <p className="text-gray-600">
+              <h3 className="text-lg font-bold text-white mb-2">Clear All Notifications</h3>
+              <p className="text-[#16C79A]/80">
                 Are you sure you want to clear all {notifications.length} notifications? This action cannot be undone.
               </p>
             </div>
@@ -541,13 +536,13 @@ const Notifications = () => {
             <div className="flex gap-3">
               <button
                 onClick={() => setShowDeleteConfirm(false)}
-                className="flex-1 px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50"
+                className="flex-1 px-4 py-3 border border-[#16C79A] text-[#16C79A] rounded-xl hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 transition-all duration-300"
               >
                 Cancel
               </button>
               <button
                 onClick={clearAllNotifications}
-                className="flex-1 px-4 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700"
+                className="flex-1 px-4 py-3 bg-gradient-to-r from-red-500 to-red-600 text-white rounded-xl hover:opacity-90 transition-all duration-300"
               >
                 Clear All
               </button>

@@ -18,8 +18,13 @@ const Appointments = () => {
 
   useEffect(() => {
     fetchAppointments();
-    fetchDashboardStats();
   }, []);
+
+  useEffect(() => {
+    if (appointments.length > 0) {
+      fetchDashboardStats();
+    }
+  }, [appointments]);
 
   const fetchAppointments = async () => {
     try {
@@ -43,9 +48,6 @@ const Appointments = () => {
 
   const fetchDashboardStats = async () => {
     try {
-      const response = await api.get('/admin/stats');
-      console.log('Stats response:', response.data);
-      
       // Calculate today's date
       const today = new Date();
       const todayStr = today.toISOString().split('T')[0];
@@ -67,14 +69,13 @@ const Appointments = () => {
       }, 0);
       
       setStats({
-        totalAppointments: response.data.totalAppointments || appointmentsArray.length,
-        pendingAppointments: response.data.pendingAppointments || 
-          appointmentsArray.filter(a => a.status === 'pending').length,
-        todayAppointments: response.data.todayAppointments || todayAppointmentsList.length,
-        todayRevenue: response.data.todayRevenue || todayRevenue
+        totalAppointments: appointmentsArray.length,
+        pendingAppointments: appointmentsArray.filter(a => a.status === 'pending').length,
+        todayAppointments: todayAppointmentsList.length,
+        todayRevenue: todayRevenue
       });
     } catch (error) {
-      console.error('Error fetching stats:', error);
+      console.error('Error calculating stats:', error);
       // Fallback calculations
       const appointmentsArray = Array.isArray(appointments) ? appointments : [];
       const today = new Date().toISOString().split('T')[0];
@@ -107,9 +108,8 @@ const Appointments = () => {
       });
       toast.success(`Appointment ${newStatus} successfully`);
       
-      // Refresh both appointments and stats
+      // Refresh appointments
       await fetchAppointments();
-      await fetchDashboardStats();
     } catch (error) {
       toast.error(error.response?.data?.message || 'Failed to update appointment status');
     }
@@ -127,12 +127,13 @@ const Appointments = () => {
   };
 
   const getStatusBadge = (status) => {
+    const baseClasses = "px-3 py-1 rounded-full text-xs font-medium";
     switch(status) {
-      case 'approved': return <span className="badge badge-success">Approved</span>;
-      case 'pending': return <span className="badge badge-warning">Pending</span>;
-      case 'completed': return <span className="badge badge-info">Completed</span>;
-      case 'cancelled': return <span className="badge badge-error">Cancelled</span>;
-      default: return <span className="badge badge-warning">{status}</span>;
+      case 'approved': return <span className={`${baseClasses} bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 text-[#16C79A]`}>Approved</span>;
+      case 'pending': return <span className={`${baseClasses} bg-yellow-100 text-yellow-800`}>Pending</span>;
+      case 'completed': return <span className={`${baseClasses} bg-green-100 text-green-800`}>Completed</span>;
+      case 'cancelled': return <span className={`${baseClasses} bg-red-100 text-red-800`}>Cancelled</span>;
+      default: return <span className={`${baseClasses} bg-gray-100 text-gray-800`}>{status}</span>;
     }
   };
 
@@ -173,81 +174,87 @@ const Appointments = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-admin-blue"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#16C79A]"></div>
       </div>
     );
   }
 
   return (
-    <div className="p-6">
+    <div className="p-6 bg-gradient-to-br from-[#19456B] to-[#0d2c4a] min-h-screen">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">Appointments Management</h1>
-        <p className="text-gray-600 mt-2">Manage all appointments in the system</p>
+        <h1 className="text-3xl font-bold text-white">Appointments Management</h1>
+        <p className="text-[#16C79A]/80 mt-2">Manage all appointments in the system</p>
       </div>
 
-      {/* Stats - WAA HALKAN LAGU FIX GAREYAY */}
+      {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        <div className="card">
+        <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl p-6 text-white shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-gray-500 text-sm font-medium">Total Appointments</p>
+              <p className="text-[#16C79A]/80 text-sm font-medium">Total Appointments</p>
               <h3 className="text-2xl font-bold mt-2">{stats.totalAppointments.toLocaleString()}</h3>
             </div>
-            <FaCalendarAlt className="text-2xl text-blue-600" />
+            <div className="p-4 rounded-xl bg-gradient-to-br from-[#16C79A]/20 to-[#11698E]/20">
+              <FaCalendarAlt className="text-2xl text-[#16C79A]" />
+            </div>
           </div>
         </div>
 
-        <div className="card">
+        <div className="bg-gradient-to-br from-[#11698E] to-[#19456B] border border-[#16C79A]/20 rounded-2xl p-6 text-white shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-gray-500 text-sm font-medium">Pending</p>
+              <p className="text-[#16C79A]/80 text-sm font-medium">Pending</p>
               <h3 className="text-2xl font-bold mt-2">{stats.pendingAppointments}</h3>
             </div>
-            <FaClock className="text-2xl text-yellow-600" />
+            <div className="p-4 rounded-xl bg-gradient-to-br from-[#16C79A]/20 to-[#11698E]/20">
+              <FaClock className="text-2xl text-[#16C79A]" />
+            </div>
           </div>
         </div>
 
-        <div className="card">
+        <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl p-6 text-white shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-gray-500 text-sm font-medium">Today's Appointments</p>
+              <p className="text-[#16C79A]/80 text-sm font-medium">Today's Appointments</p>
               <h3 className="text-2xl font-bold mt-2">{stats.todayAppointments}</h3>
             </div>
-            <FaCalendarAlt className="text-2xl text-green-600" />
+            <div className="p-4 rounded-xl bg-gradient-to-br from-[#16C79A]/20 to-[#11698E]/20">
+              <FaCalendarAlt className="text-2xl text-[#16C79A]" />
+            </div>
           </div>
         </div>
 
-        <div className="card">
+        <div className="bg-gradient-to-br from-[#11698E] to-[#19456B] border border-[#16C79A]/20 rounded-2xl p-6 text-white shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-gray-500 text-sm font-medium">Revenue Today</p>
+              <p className="text-[#16C79A]/80 text-sm font-medium">Revenue Today</p>
               <h3 className="text-2xl font-bold mt-2">
                 ${stats.todayRevenue.toLocaleString()}
               </h3>
               <div className="flex items-center mt-2">
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-[#16C79A]/80">
                   {stats.todayAppointments} appointments today
                 </span>
               </div>
             </div>
-            <div className="p-3 bg-purple-50 rounded-lg">
-              <FaDollarSign className="text-2xl text-purple-600" />
+            <div className="p-4 rounded-xl bg-gradient-to-br from-[#16C79A]/20 to-[#11698E]/20">
+              <FaDollarSign className="text-2xl text-[#16C79A]" />
             </div>
           </div>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="card mb-6">
+      <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl p-6 mb-6 shadow-xl">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <label className="label">Search</label>
+            <label className="label text-[#16C79A]/80">Search</label>
             <div className="relative">
-              <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+              <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#16C79A]/60" />
               <input
                 type="text"
                 placeholder="Search appointments..."
-                className="input pl-10"
+                className="w-full pl-10 pr-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -255,39 +262,39 @@ const Appointments = () => {
           </div>
 
           <div>
-            <label className="label">Status</label>
+            <label className="label text-[#16C79A]/80">Status</label>
             <div className="relative">
-              <FaFilter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+              <FaFilter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#16C79A]/60" />
               <select
-                className="input pl-10"
+                className="w-full pl-10 pr-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
               >
-                <option value="all">All Status</option>
-                <option value="pending">Pending</option>
-                <option value="approved">Approved</option>
-                <option value="completed">Completed</option>
-                <option value="cancelled">Cancelled</option>
+                <option value="all" className="bg-[#0d2c4a]">All Status</option>
+                <option value="pending" className="bg-[#0d2c4a]">Pending</option>
+                <option value="approved" className="bg-[#0d2c4a]">Approved</option>
+                <option value="completed" className="bg-[#0d2c4a]">Completed</option>
+                <option value="cancelled" className="bg-[#0d2c4a]">Cancelled</option>
               </select>
             </div>
           </div>
 
           <div>
-            <label className="label">Date</label>
+            <label className="label text-[#16C79A]/80">Date</label>
             <input
               type="date"
-              className="input"
+              className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
             />
           </div>
 
           <div>
-            <label className="label">Doctor</label>
-            <select className="input">
-              <option value="">All Doctors</option>
+            <label className="label text-[#16C79A]/80">Doctor</label>
+            <select className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]">
+              <option value="" className="bg-[#0d2c4a]">All Doctors</option>
               {uniqueDoctorNames.map(name => (
-                <option key={name} value={name}>{name}</option>
+                <option key={name} value={name} className="bg-[#0d2c4a]">{name}</option>
               ))}
             </select>
           </div>
@@ -295,17 +302,17 @@ const Appointments = () => {
       </div>
 
       {/* Appointments Table */}
-      <div className="card">
+      <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b">
-                <th className="text-left py-3 px-4 text-gray-600 font-medium">Patient</th>
-                <th className="text-left py-3 px-4 text-gray-600 font-medium">Doctor</th>
-                <th className="text-left py-3 px-4 text-gray-600 font-medium">Date & Time</th>
-                <th className="text-left py-3 px-4 text-gray-600 font-medium">Status</th>
-                <th className="text-left py-3 px-4 text-gray-600 font-medium">Revenue</th>
-                <th className="text-left py-3 px-4 text-gray-600 font-medium">Actions</th>
+              <tr className="bg-gradient-to-r from-[#11698E]/20 to-[#19456B]/20 border-b border-[#16C79A]/20">
+                <th className="text-left py-4 px-6 text-[#16C79A] font-medium">Patient</th>
+                <th className="text-left py-4 px-6 text-[#16C79A] font-medium">Doctor</th>
+                <th className="text-left py-4 px-6 text-[#16C79A] font-medium">Date & Time</th>
+                <th className="text-left py-4 px-6 text-[#16C79A] font-medium">Status</th>
+                <th className="text-left py-4 px-6 text-[#16C79A] font-medium">Revenue</th>
+                <th className="text-left py-4 px-6 text-[#16C79A] font-medium">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -315,77 +322,73 @@ const Appointments = () => {
                 const isToday = appointmentDate === today;
                 
                 return (
-                  <tr key={appointment._id} className={`border-b hover:bg-gray-50 ${isToday ? 'bg-blue-50' : ''}`}>
-                    <td className="py-4 px-4">
+                  <tr key={appointment._id} className={`border-b border-[#16C79A]/10 hover:bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 transition-all duration-300 ${isToday ? 'bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10' : ''}`}>
+                    <td className="py-4 px-6">
                       <div className="flex items-center gap-3">
-                        <img
-                          src={`https://ui-avatars.com/api/?name=${appointment.patientId?.name || 'Patient'}&background=0ea5e9&color=fff&size=40`}
-                          alt={appointment.patientId?.name}
-                          className="w-8 h-8 rounded-full"
-                        />
+                        <div className="w-10 h-10 bg-gradient-to-br from-[#16C79A] to-[#11698E] rounded-full flex items-center justify-center text-white font-bold">
+                          {appointment.patientId?.name?.charAt(0).toUpperCase() || 'P'}
+                        </div>
                         <div>
-                          <p className="font-medium">{appointment.patientId?.name || 'N/A'}</p>
-                          <p className="text-xs text-gray-500">{appointment.patientId?.email || 'N/A'}</p>
+                          <p className="font-medium text-white">{appointment.patientId?.name || 'N/A'}</p>
+                          <p className="text-xs text-[#16C79A]/70">{appointment.patientId?.email || 'N/A'}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="py-4 px-4">
+                    <td className="py-4 px-6">
                       <div className="flex items-center gap-3">
-                        <img
-                          src={`https://ui-avatars.com/api/?name=${appointment.doctorId?.name || 'Doctor'}&background=1e40af&color=fff&size=40`}
-                          alt={appointment.doctorId?.name}
-                          className="w-8 h-8 rounded-full"
-                        />
+                        <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-bold">
+                          {appointment.doctorId?.name?.charAt(0).toUpperCase() || 'D'}
+                        </div>
                         <div>
-                          <p className="font-medium">Dr. {appointment.doctorId?.name || 'N/A'}</p>
-                          <p className="text-xs text-gray-500">{appointment.doctorId?.specialization || 'N/A'}</p>
+                          <p className="font-medium text-white">Dr. {appointment.doctorId?.name || 'N/A'}</p>
+                          <p className="text-xs text-[#16C79A]/70">{appointment.doctorId?.specialization || 'N/A'}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="py-4 px-4">
+                    <td className="py-4 px-6">
                       <div className="flex items-center gap-2">
-                        <FaCalendarAlt className="text-gray-400 text-sm" />
+                        <FaCalendarAlt className="text-[#16C79A]/60 text-sm" />
                         <div>
-                          <p className="text-sm">{formatDate(appointment.date)}</p>
-                          <p className="text-xs text-gray-500">{appointment.time || 'N/A'}</p>
+                          <p className="text-sm text-white">{formatDate(appointment.date)}</p>
+                          <p className="text-xs text-[#16C79A]/70">{appointment.time || 'N/A'}</p>
                           {isToday && (
-                            <span className="inline-block mt-1 px-2 py-0.5 text-xs bg-blue-100 text-blue-800 rounded">
+                            <span className="inline-block mt-1 px-2 py-0.5 text-xs bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 text-[#16C79A] rounded">
                               Today
                             </span>
                           )}
                         </div>
                       </div>
                     </td>
-                    <td className="py-4 px-4">
+                    <td className="py-4 px-6">
                       {getStatusBadge(appointment.status)}
                     </td>
-                    <td className="py-4 px-4">
-                      <div className={`font-medium ${(appointment.status === 'approved' || appointment.status === 'completed') ? 'text-green-600' : 'text-gray-500'}`}>
+                    <td className="py-4 px-6">
+                      <div className={`font-medium ${(appointment.status === 'approved' || appointment.status === 'completed') ? 'text-[#16C79A]' : 'text-gray-400'}`}>
                         {getRevenueForAppointment(appointment)}
                       </div>
                       {isToday && (appointment.status === 'approved' || appointment.status === 'completed') && (
-                        <div className="text-xs text-green-500 mt-1">
+                        <div className="text-xs text-[#16C79A] mt-1">
                           +${appointment.amount || 50} to today's revenue
                         </div>
                       )}
                     </td>
-                    <td className="py-4 px-4">
+                    <td className="py-4 px-6">
                       <div className="flex gap-2">
-                        <button className="p-2 text-blue-600 hover:bg-blue-50 rounded" title="View Details">
+                        <button className="p-2 text-[#16C79A] hover:bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 rounded-lg transition-all duration-300" title="View Details">
                           <FaEye />
                         </button>
                         {appointment.status === 'pending' && (
                           <>
                             <button
                               onClick={() => updateAppointmentStatus(appointment._id, 'approved')}
-                              className="p-2 text-green-600 hover:bg-green-50 rounded"
+                              className="p-2 text-green-500 hover:bg-green-500/20 rounded-lg transition-all duration-300"
                               title="Approve"
                             >
                               <FaCheck />
                             </button>
                             <button
                               onClick={() => updateAppointmentStatus(appointment._id, 'cancelled')}
-                              className="p-2 text-red-600 hover:bg-red-50 rounded"
+                              className="p-2 text-red-500 hover:bg-red-500/20 rounded-lg transition-all duration-300"
                               title="Cancel"
                             >
                               <FaTimes />
@@ -396,14 +399,14 @@ const Appointments = () => {
                           <>
                             <button
                               onClick={() => updateAppointmentStatus(appointment._id, 'completed')}
-                              className="p-2 text-teal-600 hover:bg-teal-50 rounded"
+                              className="p-2 text-teal-500 hover:bg-teal-500/20 rounded-lg transition-all duration-300"
                               title="Mark as Completed"
                             >
                               <FaCheck />
                             </button>
                             <button
                               onClick={() => updateAppointmentStatus(appointment._id, 'cancelled')}
-                              className="p-2 text-red-600 hover:bg-red-50 rounded"
+                              className="p-2 text-red-500 hover:bg-red-500/20 rounded-lg transition-all duration-300"
                               title="Cancel"
                             >
                               <FaTimes />
@@ -421,9 +424,9 @@ const Appointments = () => {
 
         {filteredAppointments.length === 0 && (
           <div className="text-center py-12">
-            <FaCalendarAlt className="text-5xl text-gray-300 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-gray-700">No appointments found</h3>
-            <p className="text-gray-500">Try adjusting your search criteria</p>
+            <FaCalendarAlt className="text-5xl text-[#16C79A]/30 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold text-white">No appointments found</h3>
+            <p className="text-[#16C79A]/70">Try adjusting your search criteria</p>
           </div>
         )}
       </div>

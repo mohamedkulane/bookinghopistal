@@ -139,11 +139,11 @@ const BookAppointment = () => {
   const today = new Date().toISOString().split('T')[0];
 
   return (
-    <div className="p-4 md:p-6 bg-[#F8F1F1] min-h-screen">
+    <div className="p-4 md:p-6  min-h-screen">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-[#19456B]">Book Appointment</h1>
-        <div className="flex items-center gap-2 text-[#11698E] mt-2">
+        <h1 className="text-3xl font-bold text-white">Book Appointment</h1>
+        <div className="flex items-center gap-2 text-[#16C79A] mt-2">
           <FaInfoCircle />
           <p>Select a doctor and schedule your appointment in 3 easy steps</p>
         </div>
@@ -152,26 +152,26 @@ const BookAppointment = () => {
       {/* Progress Steps */}
       <div className="mb-8 flex items-center justify-center">
         <div className="flex items-center w-full max-w-3xl">
-          <div className={`flex items-center ${selectedDoctor ? 'text-[#16C79A]' : 'text-[#19456B]/50'}`}>
-            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${selectedDoctor ? 'bg-[#16C79A] text-white' : 'bg-[#F8F1F1] border-2 border-[#19456B]/30'}`}>
+          <div className={`flex items-center ${selectedDoctor ? 'text-[#16C79A]' : 'text-white/50'}`}>
+            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${selectedDoctor ? 'bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white' : 'bg-gradient-to-r from-[#0d2c4a]/50 to-[#19456B]/50 border-2 border-[#16C79A]/30'}`}>
               1
             </div>
             <span className="ml-2 font-medium">Select Doctor</span>
           </div>
           
-          <div className={`flex-1 h-1 mx-4 ${selectedDoctor ? 'bg-[#16C79A]' : 'bg-[#19456B]/20'}`}></div>
+          <div className={`flex-1 h-1 mx-4 ${selectedDoctor ? 'bg-gradient-to-r from-[#16C79A] to-[#11698E]' : 'bg-[#16C79A]/20'}`}></div>
           
-          <div className={`flex items-center ${selectedDoctor ? 'text-[#16C79A]' : 'text-[#19456B]/50'}`}>
-            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${selectedDoctor ? 'bg-[#16C79A] text-white' : 'bg-[#F8F1F1] border-2 border-[#19456B]/30'}`}>
+          <div className={`flex items-center ${selectedDoctor ? 'text-[#16C79A]' : 'text-white/50'}`}>
+            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${selectedDoctor ? 'bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white' : 'bg-gradient-to-r from-[#0d2c4a]/50 to-[#19456B]/50 border-2 border-[#16C79A]/30'}`}>
               2
             </div>
             <span className="ml-2 font-medium">Schedule Time</span>
           </div>
           
-          <div className={`flex-1 h-1 mx-4 ${formData.time ? 'bg-[#16C79A]' : 'bg-[#19456B]/20'}`}></div>
+          <div className={`flex-1 h-1 mx-4 ${formData.time ? 'bg-gradient-to-r from-[#16C79A] to-[#11698E]' : 'bg-[#16C79A]/20'}`}></div>
           
-          <div className={`flex items-center ${formData.time ? 'text-[#16C79A]' : 'text-[#19456B]/50'}`}>
-            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${formData.time ? 'bg-[#16C79A] text-white' : 'bg-[#F8F1F1] border-2 border-[#19456B]/30'}`}>
+          <div className={`flex items-center ${formData.time ? 'text-[#16C79A]' : 'text-white/50'}`}>
+            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${formData.time ? 'bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white' : 'bg-gradient-to-r from-[#0d2c4a]/50 to-[#19456B]/50 border-2 border-[#16C79A]/30'}`}>
               3
             </div>
             <span className="ml-2 font-medium">Confirm</span>
@@ -181,32 +181,32 @@ const BookAppointment = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Doctor Selection */}
-        <div className="bg-white rounded-2xl shadow-sm border border-[#19456B]/10 p-6">
+        <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] rounded-2xl shadow-xl border border-[#16C79A]/20 p-6">
           <div className="flex items-center gap-3 mb-6">
-            <div className="p-3 bg-gradient-to-br from-[#16C79A]/10 to-[#16C79A]/5 rounded-xl">
+            <div className="p-3 bg-gradient-to-br from-[#16C79A]/20 to-[#16C79A]/10 rounded-xl border border-[#16C79A]/20">
               <FaUserMd className="text-xl text-[#16C79A]" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-[#19456B]">1. Select Doctor</h2>
-              <p className="text-sm text-[#11698E]">Choose from our expert medical professionals</p>
+              <h2 className="text-xl font-bold text-white">1. Select Doctor</h2>
+              <p className="text-sm text-[#16C79A]/80">Choose from our expert medical professionals</p>
             </div>
           </div>
           
           {/* Search and Filter */}
           <div className="mb-6 space-y-4">
             <div className="relative">
-              <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#11698E]" />
+              <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#16C79A]" />
               <input
                 type="text"
                 placeholder="Search doctors by name or specialization..."
-                className="w-full pl-12 pr-4 py-3 bg-[#F8F1F1] border border-[#19456B]/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#16C79A] focus:border-transparent text-[#19456B] placeholder-[#11698E]/60"
+                className="w-full pl-12 pr-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#16C79A] focus:border-transparent text-white placeholder:text-[#16C79A]/60"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-[#19456B] mb-2">Specialization Filter</label>
+              <label className="block text-sm font-medium text-white mb-2">Specialization Filter</label>
               <div className="flex flex-wrap gap-2">
                 {specializations.map(spec => (
                   <button
@@ -216,7 +216,7 @@ const BookAppointment = () => {
                     className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg border transition-all ${
                       selectedSpecialization === spec.value
                         ? 'bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white border-transparent shadow-md'
-                        : 'bg-[#F8F1F1] text-[#19456B] border-[#19456B]/20 hover:border-[#16C79A]'
+                        : 'bg-gradient-to-r from-[#0d2c4a] to-[#19456B] text-white/80 border-[#16C79A]/20 hover:border-[#16C79A] hover:bg-gradient-to-r hover:from-[#16C79A]/10 hover:to-[#11698E]/10'
                     }`}
                   >
                     <span>{spec.icon}</span>
@@ -240,19 +240,17 @@ const BookAppointment = () => {
                   className={`p-4 rounded-xl cursor-pointer transition-all duration-300 border ${
                     selectedDoctor?._id === doctor._id
                       ? 'bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 border-[#16C79A] shadow-md'
-                      : 'bg-white border-[#19456B]/10 hover:border-[#16C79A]/50 hover:shadow-sm'
+                      : 'bg-gradient-to-r from-[#19456B]/50 to-[#0d2c4a]/50 border-[#16C79A]/10 hover:border-[#16C79A]/50 hover:shadow-sm'
                   }`}
                   onClick={() => setSelectedDoctor(doctor)}
                 >
                   <div className="flex items-center gap-4">
                     <div className="relative">
-                      <img
-                        src={`https://ui-avatars.com/api/?name=${doctor.name}&background=19456B&color=fff&bold=true&size=64`}
-                        alt={doctor.name}
-                        className="w-14 h-14 rounded-full border-2 border-white shadow-lg"
-                      />
+                      <div className="w-14 h-14 rounded-full bg-gradient-to-r from-[#16C79A] to-[#11698E] flex items-center justify-center text-white font-bold text-lg border-2 border-white/20 shadow-lg">
+                        {doctor.name?.charAt(0) || 'D'}
+                      </div>
                       {selectedDoctor?._id === doctor._id && (
-                        <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-[#16C79A] rounded-full flex items-center justify-center border-2 border-white">
+                        <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-gradient-to-r from-[#16C79A] to-[#11698E] rounded-full flex items-center justify-center border-2 border-[#19456B]">
                           <FaCheck className="text-white text-xs" />
                         </div>
                       )}
@@ -260,36 +258,36 @@ const BookAppointment = () => {
                     <div className="flex-1">
                       <div className="flex items-start justify-between">
                         <div>
-                          <h3 className="font-bold text-[#19456B]">Dr. {doctor.name}</h3>
+                          <h3 className="font-bold text-white">Dr. {doctor.name}</h3>
                           <div className="flex items-center gap-2 mt-1">
-                            <span className="inline-flex items-center gap-1 px-2 py-1 bg-gradient-to-r from-[#16C79A]/10 to-[#16C79A]/5 text-[#16C79A] text-xs font-medium rounded-full">
+                            <span className="inline-flex items-center gap-1 px-2 py-1 bg-gradient-to-r from-[#16C79A]/10 to-[#16C79A]/5 text-[#16C79A] text-xs font-medium rounded-full border border-[#16C79A]/20">
                               <FaStethoscope size={10} />
                               {doctor.specialization || 'General Medicine'}
                             </span>
                             <div className="flex items-center gap-1">
                               <FaStar className="text-yellow-400" size={12} />
-                              <span className="text-xs text-[#19456B]/70">4.8</span>
+                              <span className="text-xs text-white/70">4.8</span>
                             </div>
                           </div>
                         </div>
                         <div className="text-right">
                           <div className="text-lg font-bold text-[#16C79A]">$50</div>
-                          <div className="text-xs text-[#11698E]">consultation</div>
+                          <div className="text-xs text-[#16C79A]/80">consultation</div>
                         </div>
                       </div>
                       
                       {doctor.availableTime && doctor.availableTime.length > 0 && (
-                        <div className="mt-3 flex items-center gap-2 text-sm text-[#11698E]">
+                        <div className="mt-3 flex items-center gap-2 text-sm text-[#16C79A]/80">
                           <FaClock size={12} />
                           <span>Available: {doctor.availableTime[0].day} {doctor.availableTime[0].startTime} - {doctor.availableTime[0].endTime}</span>
                         </div>
                       )}
                       
                       <div className="mt-3 flex gap-2">
-                        <span className="text-xs px-2 py-1 bg-[#F8F1F1] text-[#19456B] rounded">
+                        <span className="text-xs px-2 py-1 bg-gradient-to-r from-[#0d2c4a] to-[#19456B] text-white/80 rounded border border-[#16C79A]/20">
                           ⏱️ 15 min avg wait
                         </span>
-                        <span className="text-xs px-2 py-1 bg-[#F8F1F1] text-[#19456B] rounded">
+                        <span className="text-xs px-2 py-1 bg-gradient-to-r from-[#0d2c4a] to-[#19456B] text-white/80 rounded border border-[#16C79A]/20">
                           💬 English, Somali
                         </span>
                       </div>
@@ -300,9 +298,9 @@ const BookAppointment = () => {
 
               {filteredDoctors.length === 0 && (
                 <div className="text-center py-8">
-                  <div className="text-5xl text-[#11698E]/30 mb-4">👨‍⚕️</div>
-                  <p className="text-[#19456B] font-medium">No doctors found</p>
-                  <p className="text-[#11698E] text-sm mt-1">Try adjusting your search or filter</p>
+                  <div className="text-5xl text-[#16C79A]/30 mb-4">👨‍⚕️</div>
+                  <p className="text-white font-medium">No doctors found</p>
+                  <p className="text-[#16C79A]/70 text-sm mt-1">Try adjusting your search or filter</p>
                 </div>
               )}
             </div>
@@ -310,34 +308,32 @@ const BookAppointment = () => {
         </div>
 
         {/* Appointment Form */}
-        <div className="bg-white rounded-2xl shadow-sm border border-[#19456B]/10 p-6">
+        <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] rounded-2xl shadow-xl border border-[#16C79A]/20 p-6">
           <div className="flex items-center gap-3 mb-6">
-            <div className="p-3 bg-gradient-to-br from-[#11698E]/10 to-[#11698E]/5 rounded-xl">
-              <FaCalendarCheck className="text-xl text-[#11698E]" />
+            <div className="p-3 bg-gradient-to-br from-[#11698E]/20 to-[#11698E]/10 rounded-xl border border-[#16C79A]/20">
+              <FaCalendarCheck className="text-xl text-[#16C79A]" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-[#19456B]">2. Schedule Appointment</h2>
-              <p className="text-sm text-[#11698E]">Choose date and time for your visit</p>
+              <h2 className="text-xl font-bold text-white">2. Schedule Appointment</h2>
+              <p className="text-sm text-[#16C79A]/80">Choose date and time for your visit</p>
             </div>
           </div>
           
           {selectedDoctor ? (
-            <div className="mb-6 p-4 bg-gradient-to-r from-[#16C79A]/5 to-[#11698E]/5 rounded-xl border border-[#16C79A]/20">
+            <div className="mb-6 p-4 bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 rounded-xl border border-[#16C79A]/20">
               <div className="flex items-center gap-3">
-                <img
-                  src={`https://ui-avatars.com/api/?name=${selectedDoctor.name}&background=19456B&color=fff&bold=true&size=64`}
-                  alt={selectedDoctor.name}
-                  className="w-12 h-12 rounded-full border-2 border-white shadow"
-                />
+                <div className="w-12 h-12 rounded-full bg-gradient-to-r from-[#16C79A] to-[#11698E] flex items-center justify-center text-white font-bold border-2 border-white/20 shadow">
+                  {selectedDoctor.name?.charAt(0) || 'D'}
+                </div>
                 <div className="flex-1">
                   <div className="flex items-start justify-between">
                     <div>
-                      <h3 className="font-bold text-[#19456B]">Dr. {selectedDoctor.name}</h3>
+                      <h3 className="font-bold text-white">Dr. {selectedDoctor.name}</h3>
                       <p className="text-[#16C79A] font-medium">{selectedDoctor.specialization}</p>
                     </div>
                     <button
                       onClick={() => setSelectedDoctor(null)}
-                      className="text-sm text-[#11698E] hover:text-[#19456B]"
+                      className="text-sm text-[#16C79A] hover:text-white transition-colors"
                     >
                       Change
                     </button>
@@ -346,12 +342,12 @@ const BookAppointment = () => {
               </div>
             </div>
           ) : (
-            <div className="mb-6 p-4 bg-gradient-to-r from-yellow-50 to-amber-50 rounded-xl border border-amber-200">
+            <div className="mb-6 p-4 bg-gradient-to-r from-yellow-900/20 to-amber-900/20 rounded-xl border border-amber-500/20">
               <div className="flex items-center gap-3">
-                <div className="text-amber-500 text-2xl">⚠️</div>
+                <div className="text-amber-400 text-2xl">⚠️</div>
                 <div>
-                  <p className="font-medium text-amber-800">Please select a doctor first</p>
-                  <p className="text-sm text-amber-600 mt-1">Choose a doctor from the list to proceed</p>
+                  <p className="font-medium text-amber-300">Please select a doctor first</p>
+                  <p className="text-sm text-amber-400/80 mt-1">Choose a doctor from the list to proceed</p>
                 </div>
               </div>
             </div>
@@ -360,7 +356,7 @@ const BookAppointment = () => {
           <form onSubmit={handleSubmit}>
             <div className="space-y-6">
               <div>
-                <label className="block text-sm font-medium text-[#19456B] mb-2">
+                <label className="block text-sm font-medium text-white mb-2">
                   <div className="flex items-center gap-2">
                     <FaCalendarAlt className="text-[#16C79A]" />
                     Appointment Date
@@ -369,7 +365,7 @@ const BookAppointment = () => {
                 <div className="relative">
                   <input
                     type="date"
-                    className="w-full px-4 py-3 bg-[#F8F1F1] border border-[#19456B]/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#16C79A] focus:border-transparent text-[#19456B]"
+                    className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#16C79A] focus:border-transparent text-white placeholder:text-[#16C79A]/60"
                     min={today}
                     value={formData.date}
                     onChange={(e) => setFormData({...formData, date: e.target.value})}
@@ -381,7 +377,7 @@ const BookAppointment = () => {
 
               {formData.date && (
                 <div>
-                  <label className="block text-sm font-medium text-[#19456B] mb-3">
+                  <label className="block text-sm font-medium text-white mb-3">
                     <div className="flex items-center gap-2">
                       <FaClock className="text-[#16C79A]" />
                       Select Time Slot
@@ -395,7 +391,7 @@ const BookAppointment = () => {
                         className={`p-3 border rounded-xl text-center transition-all duration-200 ${
                           formData.time === slot
                             ? 'bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white border-transparent shadow-md transform scale-[1.02]'
-                            : 'bg-white border-[#19456B]/20 hover:border-[#16C79A] hover:shadow-sm'
+                            : 'bg-gradient-to-r from-[#0d2c4a] to-[#19456B] text-white/80 border-[#16C79A]/20 hover:border-[#16C79A] hover:bg-gradient-to-r hover:from-[#16C79A]/10 hover:to-[#11698E]/10'
                         }`}
                         onClick={() => setFormData({...formData, time: slot})}
                       >
@@ -407,19 +403,19 @@ const BookAppointment = () => {
                     ))}
                   </div>
                   {availableSlots.length === 0 && (
-                    <div className="mt-3 p-3 bg-[#F8F1F1] rounded-lg">
-                      <p className="text-[#11698E] text-sm">No available slots for selected date. Please choose another date.</p>
+                    <div className="mt-3 p-3 bg-gradient-to-r from-[#0d2c4a] to-[#19456B] rounded-lg border border-[#16C79A]/20">
+                      <p className="text-[#16C79A] text-sm">No available slots for selected date. Please choose another date.</p>
                     </div>
                   )}
                 </div>
               )}
 
               <div>
-                <label className="block text-sm font-medium text-[#19456B] mb-2">
+                <label className="block text-sm font-medium text-white mb-2">
                   Symptoms / Reason for Visit (Optional)
                 </label>
                 <textarea
-                  className="w-full px-4 py-3 bg-[#F8F1F1] border border-[#19456B]/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#16C79A] focus:border-transparent text-[#19456B] min-h-[120px] resize-none placeholder-[#11698E]/60"
+                  className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#16C79A] focus:border-transparent text-white placeholder:text-[#16C79A]/60 min-h-[120px] resize-none"
                   placeholder="Describe your symptoms or reason for appointment..."
                   value={formData.symptoms}
                   onChange={(e) => setFormData({...formData, symptoms: e.target.value})}
@@ -427,28 +423,28 @@ const BookAppointment = () => {
                 />
               </div>
 
-              <div className="pt-6 border-t border-[#19456B]/10">
-                <div className="bg-gradient-to-r from-[#F8F1F1] to-white p-5 rounded-xl mb-6 border border-[#19456B]/10">
-                  <h4 className="font-bold text-[#19456B] mb-4 flex items-center gap-2">
+              <div className="pt-6 border-t border-[#16C79A]/20">
+                <div className="bg-gradient-to-r from-[#0d2c4a] to-[#19456B] p-5 rounded-xl mb-6 border border-[#16C79A]/20">
+                  <h4 className="font-bold text-white mb-4 flex items-center gap-2">
                     <FaInfoCircle className="text-[#16C79A]" />
                     Appointment Summary
                   </h4>
                   <div className="space-y-3">
                     <div className="flex justify-between items-center">
-                      <span className="text-[#11698E]">Doctor:</span>
-                      <span className="font-medium text-[#19456B]">
+                      <span className="text-[#16C79A]/80">Doctor:</span>
+                      <span className="font-medium text-white">
                         {selectedDoctor ? `Dr. ${selectedDoctor.name}` : 'Not selected'}
                       </span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-[#11698E]">Specialization:</span>
+                      <span className="text-[#16C79A]/80">Specialization:</span>
                       <span className="font-medium text-[#16C79A]">
                         {selectedDoctor?.specialization || '—'}
                       </span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-[#11698E]">Date:</span>
-                      <span className="font-medium text-[#19456B]">
+                      <span className="text-[#16C79A]/80">Date:</span>
+                      <span className="font-medium text-white">
                         {formData.date ? new Date(formData.date).toLocaleDateString('en-US', { 
                           weekday: 'short', 
                           year: 'numeric', 
@@ -458,12 +454,12 @@ const BookAppointment = () => {
                       </span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-[#11698E]">Time:</span>
-                      <span className="font-medium text-[#19456B]">{formData.time || 'Not selected'}</span>
+                      <span className="text-[#16C79A]/80">Time:</span>
+                      <span className="font-medium text-white">{formData.time || 'Not selected'}</span>
                     </div>
-                    <div className="pt-3 border-t border-[#19456B]/10">
+                    <div className="pt-3 border-t border-[#16C79A]/20">
                       <div className="flex justify-between items-center">
-                        <span className="text-[#11698E]">Consultation Fee:</span>
+                        <span className="text-[#16C79A]/80">Consultation Fee:</span>
                         <span className="text-xl font-bold text-[#16C79A]">$50.00</span>
                       </div>
                     </div>
@@ -475,8 +471,8 @@ const BookAppointment = () => {
                   disabled={!selectedDoctor || !formData.date || !formData.time}
                   className={`w-full py-4 text-lg font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 ${
                     !selectedDoctor || !formData.date || !formData.time
-                      ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                      : 'bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]'
+                      ? 'bg-gradient-to-r from-[#0d2c4a] to-[#19456B] text-white/30 cursor-not-allowed border border-[#16C79A]/10'
+                      : 'bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] border-transparent'
                   }`}
                 >
                   <FaCalendarDay />
@@ -484,10 +480,10 @@ const BookAppointment = () => {
                   <FaArrowRight />
                 </button>
 
-                <div className="mt-4 p-3 bg-blue-50/50 rounded-lg border border-blue-200">
+                <div className="mt-4 p-3 bg-gradient-to-r from-blue-900/20 to-blue-800/20 rounded-lg border border-blue-500/20">
                   <div className="flex items-start gap-2">
-                    <span className="text-blue-500 text-sm">ℹ️</span>
-                    <p className="text-xs text-[#11698E]">
+                    <span className="text-blue-400 text-sm">ℹ️</span>
+                    <p className="text-xs text-[#16C79A]">
                       You will receive a confirmation email and SMS after booking. 
                       Please arrive 15 minutes before your scheduled time.
                     </p>
@@ -501,21 +497,21 @@ const BookAppointment = () => {
 
       {/* Confirmation Modal */}
       {showConfirmation && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl p-6 max-w-md w-full">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] rounded-2xl p-6 max-w-md w-full border border-[#16C79A]/20 shadow-2xl">
             <div className="text-center mb-6">
-              <div className="w-16 h-16 bg-gradient-to-r from-[#16C79A] to-[#11698E] rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-gradient-to-r from-[#16C79A] to-[#11698E] rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-white/20">
                 <FaCalendarCheck className="text-white text-2xl" />
               </div>
-              <h3 className="text-xl font-bold text-[#19456B] mb-2">Confirm Appointment</h3>
-              <p className="text-[#11698E]">Are you sure you want to book this appointment?</p>
+              <h3 className="text-xl font-bold text-white mb-2">Confirm Appointment</h3>
+              <p className="text-[#16C79A]">Are you sure you want to book this appointment?</p>
             </div>
             
-            <div className="mb-6 bg-[#F8F1F1] p-4 rounded-xl">
+            <div className="mb-6 bg-gradient-to-r from-[#0d2c4a] to-[#19456B] p-4 rounded-xl border border-[#16C79A]/20">
               <div className="space-y-2">
-                <p className="font-medium text-[#19456B]">Dr. {selectedDoctor?.name}</p>
-                <p className="text-sm text-[#11698E]">{selectedDoctor?.specialization}</p>
-                <p className="text-sm text-[#19456B]">
+                <p className="font-medium text-white">Dr. {selectedDoctor?.name}</p>
+                <p className="text-sm text-[#16C79A]">{selectedDoctor?.specialization}</p>
+                <p className="text-sm text-white">
                   {formData.date} at {formData.time}
                 </p>
               </div>
@@ -524,13 +520,13 @@ const BookAppointment = () => {
             <div className="flex gap-3">
               <button
                 onClick={() => setShowConfirmation(false)}
-                className="flex-1 py-3 bg-gray-100 text-[#19456B] font-medium rounded-xl hover:bg-gray-200 transition-colors"
+                className="flex-1 py-3 bg-gradient-to-r from-[#0d2c4a] to-[#19456B] text-white font-medium rounded-xl hover:bg-gradient-to-r hover:from-[#0d2c4a]/80 hover:to-[#19456B]/80 transition-all border border-[#16C79A]/20"
               >
                 Cancel
               </button>
               <button
                 onClick={confirmAppointment}
-                className="flex-1 py-3 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white font-bold rounded-xl hover:shadow-lg transition-all"
+                className="flex-1 py-3 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white font-bold rounded-xl hover:shadow-lg transition-all border border-transparent"
               >
                 Confirm Booking
               </button>

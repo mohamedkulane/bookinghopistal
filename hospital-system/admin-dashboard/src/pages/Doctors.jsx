@@ -199,27 +199,27 @@ const Doctors = () => {
   });
 
   const getStatusColor = (isActive) => {
-    return isActive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
+    return isActive ? 'bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 text-[#16C79A]' : 'bg-red-100 text-red-800';
   };
 
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-admin-blue"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#16C79A]"></div>
       </div>
     );
   }
 
   return (
-    <div className="p-6">
+    <div className="p-6 bg-gradient-to-br from-[#19456B] to-[#0d2c4a] min-h-screen">
       <div className="flex flex-col md:flex-row md:items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Doctors Management</h1>
-          <p className="text-gray-600 mt-2">Manage all doctors in the system</p>
+          <h1 className="text-3xl font-bold text-white mb-2">Doctors Management</h1>
+          <p className="text-[#16C79A]/80">Manage all doctors in the system</p>
         </div>
         <button 
           onClick={() => setShowAddModal(true)}
-          className="btn btn-primary flex items-center gap-2 mt-4 md:mt-0"
+          className="px-6 py-3 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white rounded-xl hover:opacity-90 transition-all flex items-center gap-3 mt-4 md:mt-0 shadow-lg hover:shadow-xl"
         >
           <FaPlus />
           Add New Doctor
@@ -227,16 +227,16 @@ const Doctors = () => {
       </div>
 
       {/* Filters */}
-      <div className="card mb-6">
+      <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl p-6 mb-6 shadow-xl">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <label className="label">Search Doctors</label>
+            <label className="label text-[#16C79A]/80">Search Doctors</label>
             <div className="relative">
-              <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+              <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#16C79A]/60" />
               <input
                 type="text"
                 placeholder="Search by name, email, or specialization..."
-                className="input pl-10"
+                className="w-full pl-10 pr-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -244,124 +244,124 @@ const Doctors = () => {
           </div>
           
           <div>
-            <label className="label">Specialization</label>
+            <label className="label text-[#16C79A]/80">Specialization</label>
             <div className="relative">
-              <FaFilter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+              <FaFilter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#16C79A]/60" />
               <select
-                className="input pl-10"
+                className="w-full pl-10 pr-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                 value={selectedSpecialization}
                 onChange={(e) => setSelectedSpecialization(e.target.value)}
               >
-                <option value="all">All Specializations</option>
+                <option value="all" className="bg-[#0d2c4a]">All Specializations</option>
                 {specializations.map(spec => (
-                  <option key={spec} value={spec}>{spec}</option>
+                  <option key={spec} value={spec} className="bg-[#0d2c4a]">{spec}</option>
                 ))}
               </select>
             </div>
           </div>
           
           <div>
-            <label className="label">Status</label>
+            <label className="label text-[#16C79A]/80">Status</label>
             <select
-              className="input"
+              className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
             >
-              <option value="all">All Status</option>
-              <option value="active">Active</option>
-              <option value="inactive">Inactive</option>
+              <option value="all" className="bg-[#0d2c4a]">All Status</option>
+              <option value="active" className="bg-[#0d2c4a]">Active</option>
+              <option value="inactive" className="bg-[#0d2c4a]">Inactive</option>
             </select>
           </div>
           
           <div>
-            <label className="label">Sort By</label>
-            <select className="input">
-              <option>Name (A-Z)</option>
-              <option>Name (Z-A)</option>
-              <option>Newest First</option>
-              <option>Oldest First</option>
+            <label className="label text-[#16C79A]/80">Sort By</label>
+            <select className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]">
+              <option className="bg-[#0d2c4a]">Name (A-Z)</option>
+              <option className="bg-[#0d2c4a]">Name (Z-A)</option>
+              <option className="bg-[#0d2c4a]">Newest First</option>
+              <option className="bg-[#0d2c4a]">Oldest First</option>
             </select>
           </div>
         </div>
       </div>
 
       {/* Doctors Table */}
-      <div className="card">
+      <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b">
-                <th className="text-left py-3 px-4 text-gray-600 font-medium">Doctor</th>
-                <th className="text-left py-3 px-4 text-gray-600 font-medium">Specialization</th>
-                <th className="text-left py-3 px-4 text-gray-600 font-medium">Contact</th>
-                <th className="text-left py-3 px-4 text-gray-600 font-medium">Status</th>
-                <th className="text-left py-3 px-4 text-gray-600 font-medium">Actions</th>
+              <tr className="bg-gradient-to-r from-[#11698E]/20 to-[#19456B]/20 border-b border-[#16C79A]/20">
+                <th className="text-left py-4 px-6 text-[#16C79A] font-medium">Doctor</th>
+                <th className="text-left py-4 px-6 text-[#16C79A] font-medium">Specialization</th>
+                <th className="text-left py-4 px-6 text-[#16C79A] font-medium">Contact</th>
+                <th className="text-left py-4 px-6 text-[#16C79A] font-medium">Status</th>
+                <th className="text-left py-4 px-6 text-[#16C79A] font-medium">Actions</th>
               </tr>
             </thead>
             <tbody>
               {filteredDoctors.map((doctor) => (
-                <tr key={doctor._id} className="border-b hover:bg-gray-50">
-                  <td className="py-4 px-4">
+                <tr key={doctor._id} className="border-b border-[#16C79A]/10 hover:bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 transition-all duration-300">
+                  <td className="py-4 px-6">
                     <div className="flex items-center gap-3">
-                      <img
-                        src={`https://ui-avatars.com/api/?name=${doctor.name}&background=0ea5e9&color=fff&size=48`}
-                        alt={doctor.name}
-                        className="w-10 h-10 rounded-full"
-                      />
+                      <div className="w-12 h-12 bg-gradient-to-br from-[#16C79A] to-[#11698E] rounded-full flex items-center justify-center text-white font-bold">
+                        {doctor.name?.charAt(0).toUpperCase()}
+                      </div>
                       <div>
-                        <p className="font-medium">Dr. {doctor.name}</p>
-                        <p className="text-sm text-gray-500">ID: {doctor._id?.slice(-6)}</p>
+                        <p className="font-medium text-white">Dr. {doctor.name}</p>
+                        <p className="text-sm text-[#16C79A]/70">ID: {doctor._id?.slice(-6)}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="py-4 px-4">
-                    <span className="badge badge-info">{doctor.specialization || 'N/A'}</span>
+                  <td className="py-4 px-6">
+                    <span className="px-3 py-1 rounded-full bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 text-[#16C79A] text-sm font-medium">
+                      {doctor.specialization || 'N/A'}
+                    </span>
                   </td>
-                  <td className="py-4 px-4">
+                  <td className="py-4 px-6">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 text-sm">
-                        <FaEnvelope className="text-gray-400" />
-                        <span>{doctor.email}</span>
+                        <FaEnvelope className="text-[#16C79A]/60" />
+                        <span className="text-white">{doctor.email}</span>
                       </div>
                       {doctor.phone && (
                         <div className="flex items-center gap-2 text-sm">
-                          <FaPhone className="text-gray-400" />
-                          <span>{doctor.phone}</span>
+                          <FaPhone className="text-[#16C79A]/60" />
+                          <span className="text-white">{doctor.phone}</span>
                         </div>
                       )}
                     </div>
                   </td>
-                  <td className="py-4 px-4">
-                    <span className={`badge ${getStatusColor(doctor.isActive)}`}>
+                  <td className="py-4 px-6">
+                    <span className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(doctor.isActive)}`}>
                       {doctor.isActive ? 'Active' : 'Inactive'}
                     </span>
                   </td>
-                  <td className="py-4 px-4">
+                  <td className="py-4 px-6">
                     <div className="flex gap-2">
                       <button 
                         onClick={() => handleViewDoctor(doctor)}
-                        className="p-2 text-blue-600 hover:bg-blue-50 rounded"
+                        className="p-2 text-[#16C79A] hover:bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 rounded-lg transition-all duration-300"
                         title="View Details"
                       >
                         <FaEye />
                       </button>
                       <button 
                         onClick={() => handleEditDoctor(doctor)}
-                        className="p-2 text-green-600 hover:bg-green-50 rounded"
+                        className="p-2 text-green-500 hover:bg-green-500/20 rounded-lg transition-all duration-300"
                         title="Edit Doctor"
                       >
                         <FaEdit />
                       </button>
                       <button 
                         onClick={() => handleStatusToggle(doctor._id, doctor.isActive ? 'active' : 'inactive')}
-                        className={`p-2 rounded ${doctor.isActive ? 'text-yellow-600 hover:bg-yellow-50' : 'text-green-600 hover:bg-green-50'}`}
+                        className={`p-2 rounded-lg transition-all duration-300 ${doctor.isActive ? 'text-yellow-500 hover:bg-yellow-500/20' : 'text-green-500 hover:bg-green-500/20'}`}
                         title={doctor.isActive ? 'Deactivate' : 'Activate'}
                       >
                         {doctor.isActive ? <FaTimes /> : <FaCheck />}
                       </button>
                       <button 
                         onClick={() => handleDelete(doctor._id)}
-                        className="p-2 text-red-600 hover:bg-red-50 rounded"
+                        className="p-2 text-red-500 hover:bg-red-500/20 rounded-lg transition-all duration-300"
                         title="Delete Doctor"
                       >
                         <FaTrash />
@@ -376,9 +376,9 @@ const Doctors = () => {
 
         {filteredDoctors.length === 0 && (
           <div className="text-center py-12">
-            <FaUserMd className="text-5xl text-gray-300 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-gray-700">No doctors found</h3>
-            <p className="text-gray-500">Try adjusting your search criteria</p>
+            <FaUserMd className="text-5xl text-[#16C79A]/30 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold text-white">No doctors found</h3>
+            <p className="text-[#16C79A]/70">Try adjusting your search criteria</p>
           </div>
         )}
       </div>
@@ -386,12 +386,12 @@ const Doctors = () => {
       {/* Add Doctor Modal */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl shadow-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b flex justify-between items-center">
-              <h3 className="text-xl font-semibold">Add New Doctor</h3>
+          <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div className="p-6 border-b border-[#16C79A]/20 flex justify-between items-center">
+              <h3 className="text-xl font-semibold text-white">Add New Doctor</h3>
               <button 
                 onClick={() => setShowAddModal(false)}
-                className="text-gray-500 hover:text-gray-700"
+                className="text-[#16C79A] hover:text-white transition-colors"
               >
                 <FaTimes />
               </button>
@@ -400,10 +400,10 @@ const Doctors = () => {
             <form onSubmit={handleAddDoctor} className="p-6 space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="label">Full Name *</label>
+                  <label className="label text-[#16C79A]/80">Full Name *</label>
                   <input
                     type="text"
-                    className="input"
+                    className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                     value={newDoctor.name}
                     onChange={(e) => setNewDoctor({...newDoctor, name: e.target.value})}
                     required
@@ -411,10 +411,10 @@ const Doctors = () => {
                 </div>
                 
                 <div>
-                  <label className="label">Email *</label>
+                  <label className="label text-[#16C79A]/80">Email *</label>
                   <input
                     type="email"
-                    className="input"
+                    className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                     value={newDoctor.email}
                     onChange={(e) => setNewDoctor({...newDoctor, email: e.target.value})}
                     required
@@ -422,10 +422,10 @@ const Doctors = () => {
                 </div>
                 
                 <div>
-                  <label className="label">Password *</label>
+                  <label className="label text-[#16C79A]/80">Password *</label>
                   <input
                     type="password"
-                    className="input"
+                    className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                     value={newDoctor.password}
                     onChange={(e) => setNewDoctor({...newDoctor, password: e.target.value})}
                     required
@@ -434,25 +434,25 @@ const Doctors = () => {
                 </div>
                 
                 <div>
-                  <label className="label">Specialization *</label>
+                  <label className="label text-[#16C79A]/80">Specialization *</label>
                   <select
-                    className="input"
+                    className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                     value={newDoctor.specialization}
                     onChange={(e) => setNewDoctor({...newDoctor, specialization: e.target.value})}
                     required
                   >
-                    <option value="">Select Specialization</option>
+                    <option value="" className="bg-[#0d2c4a]">Select Specialization</option>
                     {specializations.map(spec => (
-                      <option key={spec} value={spec}>{spec}</option>
+                      <option key={spec} value={spec} className="bg-[#0d2c4a]">{spec}</option>
                     ))}
                   </select>
                 </div>
                 
                 <div>
-                  <label className="label">Phone Number</label>
+                  <label className="label text-[#16C79A]/80">Phone Number</label>
                   <input
                     type="tel"
-                    className="input"
+                    className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                     value={newDoctor.phone}
                     onChange={(e) => setNewDoctor({...newDoctor, phone: e.target.value})}
                     placeholder="+252 61 123 4567"
@@ -464,13 +464,13 @@ const Doctors = () => {
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="btn btn-secondary flex-1"
+                  className="flex-1 px-4 py-3 bg-gradient-to-r from-gray-600 to-gray-700 text-white rounded-xl hover:opacity-90 transition-all"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="btn btn-primary flex-1"
+                  className="flex-1 px-4 py-3 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white rounded-xl hover:opacity-90 transition-all"
                 >
                   Add Doctor
                 </button>
@@ -483,12 +483,12 @@ const Doctors = () => {
       {/* Edit Doctor Modal */}
       {showEditModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl shadow-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b flex justify-between items-center">
-              <h3 className="text-xl font-semibold">Edit Doctor</h3>
+          <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div className="p-6 border-b border-[#16C79A]/20 flex justify-between items-center">
+              <h3 className="text-xl font-semibold text-white">Edit Doctor</h3>
               <button 
                 onClick={() => setShowEditModal(false)}
-                className="text-gray-500 hover:text-gray-700"
+                className="text-[#16C79A] hover:text-white transition-colors"
               >
                 <FaTimes />
               </button>
@@ -497,10 +497,10 @@ const Doctors = () => {
             <form onSubmit={handleUpdateDoctor} className="p-6 space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="label">Full Name *</label>
+                  <label className="label text-[#16C79A]/80">Full Name *</label>
                   <input
                     type="text"
-                    className="input"
+                    className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                     value={editDoctor.name}
                     onChange={(e) => setEditDoctor({...editDoctor, name: e.target.value})}
                     required
@@ -508,10 +508,10 @@ const Doctors = () => {
                 </div>
                 
                 <div>
-                  <label className="label">Email *</label>
+                  <label className="label text-[#16C79A]/80">Email *</label>
                   <input
                     type="email"
-                    className="input"
+                    className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                     value={editDoctor.email}
                     onChange={(e) => setEditDoctor({...editDoctor, email: e.target.value})}
                     required
@@ -519,25 +519,25 @@ const Doctors = () => {
                 </div>
                 
                 <div>
-                  <label className="label">Specialization *</label>
+                  <label className="label text-[#16C79A]/80">Specialization *</label>
                   <select
-                    className="input"
+                    className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                     value={editDoctor.specialization}
                     onChange={(e) => setEditDoctor({...editDoctor, specialization: e.target.value})}
                     required
                   >
-                    <option value="">Select Specialization</option>
+                    <option value="" className="bg-[#0d2c4a]">Select Specialization</option>
                     {specializations.map(spec => (
-                      <option key={spec} value={spec}>{spec}</option>
+                      <option key={spec} value={spec} className="bg-[#0d2c4a]">{spec}</option>
                     ))}
                   </select>
                 </div>
                 
                 <div>
-                  <label className="label">Phone Number</label>
+                  <label className="label text-[#16C79A]/80">Phone Number</label>
                   <input
                     type="tel"
-                    className="input"
+                    className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                     value={editDoctor.phone}
                     onChange={(e) => setEditDoctor({...editDoctor, phone: e.target.value})}
                     placeholder="+252 61 123 4567"
@@ -545,50 +545,50 @@ const Doctors = () => {
                 </div>
                 
                 <div>
-                  <label className="label">Status</label>
+                  <label className="label text-[#16C79A]/80">Status</label>
                   <select
-                    className="input"
+                    className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                     value={editDoctor.status}
                     onChange={(e) => setEditDoctor({...editDoctor, status: e.target.value})}
                   >
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
+                    <option value="active" className="bg-[#0d2c4a]">Active</option>
+                    <option value="inactive" className="bg-[#0d2c4a]">Inactive</option>
                   </select>
                 </div>
               </div>
               
               <div>
                 <div className="flex justify-between items-center mb-4">
-                  <label className="label">Available Time Slots</label>
+                  <label className="label text-[#16C79A]/80">Available Time Slots</label>
                   <button
                     type="button"
                     onClick={addAvailableTimeSlot}
-                    className="text-sm text-admin-blue hover:text-admin-dark-blue flex items-center gap-1"
+                    className="text-sm text-[#16C79A] hover:text-white flex items-center gap-1 transition-colors"
                   >
                     <FaPlus /> Add Time Slot
                   </button>
                 </div>
                 
                 {editDoctor.availableTime.map((slot, index) => (
-                  <div key={index} className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-3 p-3 bg-gray-50 rounded-lg">
+                  <div key={index} className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-3 p-3 bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 rounded-lg border border-[#16C79A]/20">
                     <div>
-                      <label className="label text-sm">Day</label>
+                      <label className="label text-sm text-[#16C79A]/80">Day</label>
                       <select
-                        className="input"
+                        className="w-full px-3 py-2 bg-[#0d2c4a] border border-[#16C79A]/20 rounded text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#16C79A]"
                         value={slot.day}
                         onChange={(e) => updateTimeSlot(index, 'day', e.target.value)}
                       >
                         {daysOfWeek.map(day => (
-                          <option key={day} value={day}>{day}</option>
+                          <option key={day} value={day} className="bg-[#0d2c4a]">{day}</option>
                         ))}
                       </select>
                     </div>
                     
                     <div>
-                      <label className="label text-sm">Start Time</label>
+                      <label className="label text-sm text-[#16C79A]/80">Start Time</label>
                       <input
                         type="time"
-                        className="input"
+                        className="w-full px-3 py-2 bg-[#0d2c4a] border border-[#16C79A]/20 rounded text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#16C79A]"
                         value={slot.startTime}
                         onChange={(e) => updateTimeSlot(index, 'startTime', e.target.value)}
                       />
@@ -596,10 +596,10 @@ const Doctors = () => {
                     
                     <div className="flex items-end gap-2">
                       <div className="flex-1">
-                        <label className="label text-sm">End Time</label>
+                        <label className="label text-sm text-[#16C79A]/80">End Time</label>
                         <input
                           type="time"
-                          className="input"
+                          className="w-full px-3 py-2 bg-[#0d2c4a] border border-[#16C79A]/20 rounded text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#16C79A]"
                           value={slot.endTime}
                           onChange={(e) => updateTimeSlot(index, 'endTime', e.target.value)}
                         />
@@ -608,7 +608,7 @@ const Doctors = () => {
                         <button
                           type="button"
                           onClick={() => removeAvailableTimeSlot(index)}
-                          className="p-2 text-red-500 hover:text-red-700"
+                          className="p-2 text-red-500 hover:text-red-300 transition-colors"
                         >
                           <FaTrash />
                         </button>
@@ -622,13 +622,13 @@ const Doctors = () => {
                 <button
                   type="button"
                   onClick={() => setShowEditModal(false)}
-                  className="btn btn-secondary flex-1"
+                  className="flex-1 px-4 py-3 bg-gradient-to-r from-gray-600 to-gray-700 text-white rounded-xl hover:opacity-90 transition-all"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="btn btn-primary flex-1"
+                  className="flex-1 px-4 py-3 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white rounded-xl hover:opacity-90 transition-all"
                 >
                   Update Doctor
                 </button>
@@ -641,12 +641,12 @@ const Doctors = () => {
       {/* View Doctor Modal */}
       {showViewModal && selectedDoctor && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl shadow-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b flex justify-between items-center">
-              <h3 className="text-xl font-semibold">Doctor Details</h3>
+          <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div className="p-6 border-b border-[#16C79A]/20 flex justify-between items-center">
+              <h3 className="text-xl font-semibold text-white">Doctor Details</h3>
               <button 
                 onClick={() => setShowViewModal(false)}
-                className="text-gray-500 hover:text-gray-700"
+                className="text-[#16C79A] hover:text-white transition-colors"
               >
                 <FaTimes />
               </button>
@@ -655,13 +655,11 @@ const Doctors = () => {
             <div className="p-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <div className="col-span-1 flex flex-col items-center">
-                  <img
-                    src={`https://ui-avatars.com/api/?name=${selectedDoctor.name}&background=0ea5e9&color=fff&size=150`}
-                    alt={selectedDoctor.name}
-                    className="w-32 h-32 rounded-full mb-4"
-                  />
-                  <h2 className="text-2xl font-bold">Dr. {selectedDoctor.name}</h2>
-                  <span className={`badge ${getStatusColor(selectedDoctor.isActive)} mt-2`}>
+                  <div className="w-32 h-32 bg-gradient-to-br from-[#16C79A] to-[#11698E] rounded-full mb-4 flex items-center justify-center text-white text-4xl font-bold">
+                    {selectedDoctor.name?.charAt(0).toUpperCase()}
+                  </div>
+                  <h2 className="text-2xl font-bold text-white">Dr. {selectedDoctor.name}</h2>
+                  <span className={`px-3 py-1 rounded-full text-sm font-medium mt-2 ${getStatusColor(selectedDoctor.isActive)}`}>
                     {selectedDoctor.isActive ? 'Active' : 'Inactive'}
                   </span>
                 </div>
@@ -669,37 +667,37 @@ const Doctors = () => {
                 <div className="col-span-2 space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="label">Email</label>
-                      <div className="input bg-gray-50">{selectedDoctor.email}</div>
+                      <label className="label text-[#16C79A]/80">Email</label>
+                      <div className="px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white">{selectedDoctor.email}</div>
                     </div>
                     
                     <div>
-                      <label className="label">Phone</label>
-                      <div className="input bg-gray-50">{selectedDoctor.phone || 'N/A'}</div>
+                      <label className="label text-[#16C79A]/80">Phone</label>
+                      <div className="px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white">{selectedDoctor.phone || 'N/A'}</div>
                     </div>
                     
                     <div>
-                      <label className="label">Specialization</label>
-                      <div className="input bg-gray-50">{selectedDoctor.specialization || 'N/A'}</div>
+                      <label className="label text-[#16C79A]/80">Specialization</label>
+                      <div className="px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white">{selectedDoctor.specialization || 'N/A'}</div>
                     </div>
                     
                     <div>
-                      <label className="label">Doctor ID</label>
-                      <div className="input bg-gray-50">{selectedDoctor._id}</div>
+                      <label className="label text-[#16C79A]/80">Doctor ID</label>
+                      <div className="px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white text-sm">{selectedDoctor._id}</div>
                     </div>
                   </div>
                 </div>
               </div>
               
               <div className="mb-8">
-                <h4 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                  <FaCalendarAlt /> Available Time
+                <h4 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                  <FaCalendarAlt className="text-[#16C79A]" /> Available Time
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                   {selectedDoctor.availableTime?.map((slot, index) => (
-                    <div key={index} className="bg-blue-50 p-3 rounded-lg">
-                      <div className="font-medium">{slot.day}</div>
-                      <div className="text-sm text-gray-600">
+                    <div key={index} className="bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 p-3 rounded-lg border border-[#16C79A]/20">
+                      <div className="font-medium text-white">{slot.day}</div>
+                      <div className="text-sm text-[#16C79A]/80">
                         {slot.startTime} - {slot.endTime}
                       </div>
                     </div>
@@ -708,41 +706,41 @@ const Doctors = () => {
               </div>
               
               <div>
-                <h4 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                  <FaUserInjured /> Recent Appointments
+                <h4 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                  <FaUserInjured className="text-[#16C79A]" /> Recent Appointments
                 </h4>
                 {loadingAppointments ? (
                   <div className="text-center py-4">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-admin-blue mx-auto"></div>
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#16C79A] mx-auto"></div>
                   </div>
                 ) : doctorAppointments.length > 0 ? (
                   <div className="overflow-x-auto">
                     <table className="w-full">
                       <thead>
-                        <tr className="border-b">
-                          <th className="text-left py-2 px-3 text-sm font-medium">Patient</th>
-                          <th className="text-left py-2 px-3 text-sm font-medium">Date</th>
-                          <th className="text-left py-2 px-3 text-sm font-medium">Time</th>
-                          <th className="text-left py-2 px-3 text-sm font-medium">Status</th>
+                        <tr className="border-b border-[#16C79A]/20">
+                          <th className="text-left py-2 px-3 text-sm font-medium text-[#16C79A]">Patient</th>
+                          <th className="text-left py-2 px-3 text-sm font-medium text-[#16C79A]">Date</th>
+                          <th className="text-left py-2 px-3 text-sm font-medium text-[#16C79A]">Time</th>
+                          <th className="text-left py-2 px-3 text-sm font-medium text-[#16C79A]">Status</th>
                         </tr>
                       </thead>
                       <tbody>
                         {doctorAppointments.slice(0, 5).map((appointment) => (
-                          <tr key={appointment._id} className="border-b hover:bg-gray-50">
+                          <tr key={appointment._id} className="border-b border-[#16C79A]/10 hover:bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 transition-all duration-300">
                             <td className="py-2 px-3">
                               <div className="flex items-center gap-2">
-                                <FaUserInjured className="text-gray-400" />
-                                <span>{appointment.patientId?.name}</span>
+                                <FaUserInjured className="text-[#16C79A]/60" />
+                                <span className="text-white">{appointment.patientId?.name}</span>
                               </div>
                             </td>
-                            <td className="py-2 px-3">{new Date(appointment.date).toLocaleDateString()}</td>
-                            <td className="py-2 px-3">{appointment.time}</td>
+                            <td className="py-2 px-3 text-white">{new Date(appointment.date).toLocaleDateString()}</td>
+                            <td className="py-2 px-3 text-white">{appointment.time}</td>
                             <td className="py-2 px-3">
-                              <span className={`badge ${
-                                appointment.status === 'approved' ? 'badge-success' :
-                                appointment.status === 'pending' ? 'badge-warning' :
-                                appointment.status === 'cancelled' ? 'badge-error' :
-                                'badge-info'
+                              <span className={`px-2 py-1 rounded-full text-xs ${
+                                appointment.status === 'approved' ? 'bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 text-[#16C79A]' :
+                                appointment.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                                appointment.status === 'cancelled' ? 'bg-red-100 text-red-800' :
+                                'bg-blue-100 text-blue-800'
                               }`}>
                                 {appointment.status}
                               </span>
@@ -753,9 +751,9 @@ const Doctors = () => {
                     </table>
                   </div>
                 ) : (
-                  <div className="text-center py-6 text-gray-500">
+                  <div className="text-center py-6 text-[#16C79A]/70">
                     <FaClock className="text-3xl mx-auto mb-2" />
-                    <p>No appointments found for this doctor</p>
+                    <p className="text-white">No appointments found for this doctor</p>
                   </div>
                 )}
               </div>
@@ -763,7 +761,7 @@ const Doctors = () => {
               <div className="flex gap-4 pt-6">
                 <button
                   onClick={() => setShowViewModal(false)}
-                  className="btn btn-secondary flex-1"
+                  className="flex-1 px-4 py-3 bg-gradient-to-r from-gray-600 to-gray-700 text-white rounded-xl hover:opacity-90 transition-all"
                 >
                   Close
                 </button>
@@ -772,7 +770,7 @@ const Doctors = () => {
                     setShowViewModal(false);
                     handleEditDoctor(selectedDoctor);
                   }}
-                  className="btn btn-primary flex-1 flex items-center justify-center gap-2"
+                  className="flex-1 px-4 py-3 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-2"
                 >
                   <FaEdit /> Edit Doctor
                 </button>

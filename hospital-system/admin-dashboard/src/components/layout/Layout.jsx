@@ -5,7 +5,7 @@ import Header from "../layout/Header"
 
 const Layout = () => {
   return (
-    <div className="flex min-h-screen bg-[#F8F1F1]">
+    <div className="flex min-h-screen bg-gradient-to-br from-[#19456B] to-[#0d2c4a] ">
       {/* Fixed Sidebar */}
       <Sidebar />
       

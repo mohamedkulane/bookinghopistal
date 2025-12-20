@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaSave, FaCog, FaBell, FaShieldAlt, FaDatabase, FaUserShield, FaCalendarAlt, FaDollarSign } from 'react-icons/fa';
+import { FaSave, FaCog, FaBell, FaShieldAlt, FaDatabase, FaUserShield, FaCalendarAlt, FaDollarSign, FaHospital } from 'react-icons/fa';
 import toast from 'react-hot-toast';
 
 const Settings = () => {
@@ -33,87 +33,87 @@ const Settings = () => {
   };
 
   return (
-    <div className="p-6">
+    <div className="p-6 bg-gradient-to-br from-[#19456B] to-[#0d2c4a] min-h-screen">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">System Settings</h1>
-        <p className="text-gray-600 mt-2">Configure system preferences and hospital information</p>
+        <h1 className="text-3xl font-bold text-white">System Settings</h1>
+        <p className="text-[#16C79A]/80 mt-2">Configure system preferences and hospital information</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Left Column - Settings Categories */}
-        <div className="lg:col-span-1 space-y-4">
-          <div className="card">
-            <h3 className="font-semibold text-lg mb-4">Settings Categories</h3>
+        <div className="lg:col-span-1">
+          <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl p-6 shadow-xl">
+            <div className="flex items-center gap-3 mb-6">
+              <FaHospital className="text-[#16C79A] text-xl" />
+              <h3 className="font-semibold text-lg text-white">Settings Categories</h3>
+            </div>
             <div className="space-y-2">
-              <button className="w-full text-left p-3 hover:bg-gray-50 rounded-lg flex items-center gap-3">
-                <FaCog className="text-blue-600" />
-                <span>General Settings</span>
-              </button>
-              <button className="w-full text-left p-3 hover:bg-gray-50 rounded-lg flex items-center gap-3">
-                <FaBell className="text-green-600" />
-                <span>Notifications</span>
-              </button>
-              <button className="w-full text-left p-3 hover:bg-gray-50 rounded-lg flex items-center gap-3">
-                <FaShieldAlt className="text-red-600" />
-                <span>Security</span>
-              </button>
-              <button className="w-full text-left p-3 hover:bg-gray-50 rounded-lg flex items-center gap-3">
-                <FaDatabase className="text-purple-600" />
-                <span>Database</span>
-              </button>
-              <button className="w-full text-left p-3 hover:bg-gray-50 rounded-lg flex items-center gap-3">
-                <FaUserShield className="text-yellow-600" />
-                <span>User Management</span>
-              </button>
+              {[
+                { icon: FaCog, label: 'General Settings', color: '[#16C79A]' },
+                { icon: FaBell, label: 'Notifications', color: 'green-500' },
+                { icon: FaShieldAlt, label: 'Security', color: 'red-500' },
+                { icon: FaDatabase, label: 'Database', color: 'purple-500' },
+                { icon: FaUserShield, label: 'User Management', color: 'yellow-500' }
+              ].map((item, index) => (
+                <button
+                  key={index}
+                  className="w-full text-left p-3 hover:bg-gradient-to-r from-[#11698E]/20 to-[#19456B]/20 rounded-lg flex items-center gap-3 transition-all duration-300 group"
+                >
+                  <item.icon className={`text-${item.color} group-hover:scale-110 transition-transform`} />
+                  <span className="text-white group-hover:text-[#16C79A] transition-colors">{item.label}</span>
+                </button>
+              ))}
             </div>
           </div>
         </div>
 
         {/* Right Column - Settings Forms */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-3 space-y-6">
           {/* Hospital Information */}
-          <div className="card">
+          <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl p-6 shadow-xl">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-semibold">Hospital Information</h3>
-              <FaCog className="text-gray-400" />
+              <div className="flex items-center gap-3">
+                <FaCog className="text-[#16C79A] text-xl" />
+                <h3 className="text-xl font-semibold text-white">Hospital Information</h3>
+              </div>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="label">Hospital Name</label>
+                <label className="label text-[#16C79A]/80">Hospital Name</label>
                 <input
                   type="text"
-                  className="input"
+                  className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                   value={settings.hospitalName}
                   onChange={(e) => setSettings({...settings, hospitalName: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="label">Hospital Email</label>
+                <label className="label text-[#16C79A]/80">Hospital Email</label>
                 <input
                   type="email"
-                  className="input"
+                  className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                   value={settings.hospitalEmail}
                   onChange={(e) => setSettings({...settings, hospitalEmail: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="label">Hospital Phone</label>
+                <label className="label text-[#16C79A]/80">Hospital Phone</label>
                 <input
                   type="tel"
-                  className="input"
+                  className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                   value={settings.hospitalPhone}
                   onChange={(e) => setSettings({...settings, hospitalPhone: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="label">Hospital Address</label>
+                <label className="label text-[#16C79A]/80">Hospital Address</label>
                 <input
                   type="text"
-                  className="input"
+                  className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                   value={settings.hospitalAddress}
                   onChange={(e) => setSettings({...settings, hospitalAddress: e.target.value})}
                 />
@@ -122,42 +122,44 @@ const Settings = () => {
           </div>
 
           {/* Appointment Settings */}
-          <div className="card">
+          <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl p-6 shadow-xl">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-semibold">Appointment Settings</h3>
-              <FaCalendarAlt className="text-gray-400" />
+              <div className="flex items-center gap-3">
+                <FaCalendarAlt className="text-[#16C79A] text-xl" />
+                <h3 className="text-xl font-semibold text-white">Appointment Settings</h3>
+              </div>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div>
-                <label className="label">Appointment Duration (minutes)</label>
+                <label className="label text-[#16C79A]/80">Appointment Duration</label>
                 <select
-                  className="input"
+                  className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                   value={settings.appointmentDuration}
                   onChange={(e) => setSettings({...settings, appointmentDuration: parseInt(e.target.value)})}
                 >
-                  <option value={15}>15 minutes</option>
-                  <option value={30}>30 minutes</option>
-                  <option value={45}>45 minutes</option>
-                  <option value={60}>60 minutes</option>
+                  <option value={15} className="bg-[#0d2c4a]">15 minutes</option>
+                  <option value={30} className="bg-[#0d2c4a]">30 minutes</option>
+                  <option value={45} className="bg-[#0d2c4a]">45 minutes</option>
+                  <option value={60} className="bg-[#0d2c4a]">60 minutes</option>
                 </select>
               </div>
               
               <div>
-                <label className="label">Working Hours Start</label>
+                <label className="label text-[#16C79A]/80">Working Hours Start</label>
                 <input
                   type="time"
-                  className="input"
+                  className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                   value={settings.workingHoursStart}
                   onChange={(e) => setSettings({...settings, workingHoursStart: e.target.value})}
                 />
               </div>
               
               <div>
-                <label className="label">Working Hours End</label>
+                <label className="label text-[#16C79A]/80">Working Hours End</label>
                 <input
                   type="time"
-                  className="input"
+                  className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                   value={settings.workingHoursEnd}
                   onChange={(e) => setSettings({...settings, workingHoursEnd: e.target.value})}
                 />
@@ -166,31 +168,33 @@ const Settings = () => {
           </div>
 
           {/* Fee Settings */}
-          <div className="card">
+          <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl p-6 shadow-xl">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-semibold">Fee Settings</h3>
-              <FaDollarSign className="text-gray-400" />
+              <div className="flex items-center gap-3">
+                <FaDollarSign className="text-[#16C79A] text-xl" />
+                <h3 className="text-xl font-semibold text-white">Fee Settings</h3>
+              </div>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div>
-                <label className="label">Currency</label>
+                <label className="label text-[#16C79A]/80">Currency</label>
                 <select
-                  className="input"
+                  className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                   value={settings.currency}
                   onChange={(e) => setSettings({...settings, currency: e.target.value})}
                 >
-                  <option value="USD">USD ($)</option>
-                  <option value="EUR">EUR (€)</option>
-                  <option value="SOS">SOS (S)</option>
+                  <option value="USD" className="bg-[#0d2c4a]">USD ($)</option>
+                  <option value="EUR" className="bg-[#0d2c4a]">EUR (€)</option>
+                  <option value="SOS" className="bg-[#0d2c4a]">SOS (S)</option>
                 </select>
               </div>
               
               <div>
-                <label className="label">Consultation Fee</label>
+                <label className="label text-[#16C79A]/80">Consultation Fee</label>
                 <input
                   type="number"
-                  className="input"
+                  className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                   value={settings.consultationFee}
                   onChange={(e) => setSettings({...settings, consultationFee: parseInt(e.target.value)})}
                   min="0"
@@ -198,10 +202,10 @@ const Settings = () => {
               </div>
               
               <div>
-                <label className="label">Follow-up Fee</label>
+                <label className="label text-[#16C79A]/80">Follow-up Fee</label>
                 <input
                   type="number"
-                  className="input"
+                  className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                   value={settings.followupFee}
                   onChange={(e) => setSettings({...settings, followupFee: parseInt(e.target.value)})}
                   min="0"
@@ -211,17 +215,19 @@ const Settings = () => {
           </div>
 
           {/* Notification Settings */}
-          <div className="card">
+          <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl p-6 shadow-xl">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-semibold">Notification Settings</h3>
-              <FaBell className="text-gray-400" />
+              <div className="flex items-center gap-3">
+                <FaBell className="text-[#16C79A] text-xl" />
+                <h3 className="text-xl font-semibold text-white">Notification Settings</h3>
+              </div>
             </div>
             
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 transition-all duration-300">
                 <div>
-                  <p className="font-medium">Notify on New Appointment</p>
-                  <p className="text-sm text-gray-500">Send notification when new appointment is booked</p>
+                  <p className="font-medium text-white">Notify on New Appointment</p>
+                  <p className="text-sm text-[#16C79A]/70">Send notification when new appointment is booked</p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input
@@ -230,14 +236,14 @@ const Settings = () => {
                     checked={settings.notifyOnNewAppointment}
                     onChange={(e) => setSettings({...settings, notifyOnNewAppointment: e.target.checked})}
                   />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  <div className="w-11 h-6 bg-[#0d2c4a] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#16C79A] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#16C79A]"></div>
                 </label>
               </div>
               
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 transition-all duration-300">
                 <div>
-                  <p className="font-medium">Notify on Cancellation</p>
-                  <p className="text-sm text-gray-500">Send notification when appointment is cancelled</p>
+                  <p className="font-medium text-white">Notify on Cancellation</p>
+                  <p className="text-sm text-[#16C79A]/70">Send notification when appointment is cancelled</p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input
@@ -246,14 +252,14 @@ const Settings = () => {
                     checked={settings.notifyOnCancellation}
                     onChange={(e) => setSettings({...settings, notifyOnCancellation: e.target.checked})}
                   />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  <div className="w-11 h-6 bg-[#0d2c4a] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#16C79A] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#16C79A]"></div>
                 </label>
               </div>
               
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between p-3 rounded-lg hover:bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 transition-all duration-300">
                 <div>
-                  <p className="font-medium">SMS Notifications</p>
-                  <p className="text-sm text-gray-500">Send SMS notifications to patients</p>
+                  <p className="font-medium text-white">SMS Notifications</p>
+                  <p className="text-sm text-[#16C79A]/70">Send SMS notifications to patients</p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input
@@ -262,19 +268,21 @@ const Settings = () => {
                     checked={settings.smsNotifications}
                     onChange={(e) => setSettings({...settings, smsNotifications: e.target.checked})}
                   />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  <div className="w-11 h-6 bg-[#0d2c4a] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#16C79A] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#16C79A]"></div>
                 </label>
               </div>
             </div>
           </div>
 
-          {/* Save Button */}
+          {/* Save Buttons */}
           <div className="flex justify-end gap-4">
-            <button className="btn btn-secondary">Reset to Default</button>
+            <button className="px-6 py-3 bg-gradient-to-r from-gray-600 to-gray-700 text-white rounded-xl hover:opacity-90 transition-all">
+              Reset to Default
+            </button>
             <button
               onClick={handleSave}
               disabled={saving}
-              className="btn btn-primary flex items-center gap-2"
+              className="px-6 py-3 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white rounded-xl hover:opacity-90 transition-all flex items-center gap-3"
             >
               {saving ? (
                 <>

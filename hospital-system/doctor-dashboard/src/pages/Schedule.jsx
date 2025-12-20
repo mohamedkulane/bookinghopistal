@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Calendar, Clock, User, ChevronLeft, ChevronRight, Plus, Edit } from 'lucide-react'
+import { Calendar, Clock, User, ChevronLeft, ChevronRight, Plus, Edit, CalendarDays, Activity } from 'lucide-react'
 import { format, addDays, subDays, startOfWeek, endOfWeek, eachDayOfInterval, isSameDay } from 'date-fns'
 import { appointmentService } from '../services/appointmentService'
 import LoadingSpinner from '../components/common/LoadingSpinner'
@@ -7,7 +7,7 @@ import { toast } from 'react-toastify'
 
 const Schedule = () => {
   const [currentDate, setCurrentDate] = useState(new Date())
-  const [viewMode, setViewMode] = useState('day') // 'day', 'week', 'month'
+  const [viewMode, setViewMode] = useState('day')
   const [appointments, setAppointments] = useState([])
   const [loading, setLoading] = useState(true)
   const [selectedAppointment, setSelectedAppointment] = useState(null)
@@ -48,32 +48,44 @@ const Schedule = () => {
     ]
   }).flat()
 
+  const getAppointmentColor = (status) => {
+    switch (status) {
+      case 'approved': return 'bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 border-[#16C79A]/30'
+      case 'pending': return 'bg-gradient-to-r from-yellow-500/20 to-amber-500/20 border-yellow-500/30'
+      case 'completed': return 'bg-gradient-to-r from-blue-500/20 to-indigo-500/20 border-blue-500/30'
+      default: return 'bg-gradient-to-r from-gray-500/10 to-gray-600/10 border-gray-500/20'
+    }
+  }
+
   const renderDayView = () => {
     const dayAppointments = getAppointmentsForDate(currentDate)
 
     return (
-      <div className="bg-white rounded-lg shadow">
-        <div className="p-4 border-b">
+      <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-xl">
+        <div className="p-6 border-b border-[#16C79A]/20">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold">
-              {format(currentDate, 'EEEE, MMMM d, yyyy')}
-            </h2>
+            <div className="flex items-center gap-3">
+              <CalendarDays className="h-6 w-6 text-[#16C79A]" />
+              <h2 className="text-xl font-bold text-white">
+                {format(currentDate, 'EEEE, MMMM d, yyyy')}
+              </h2>
+            </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setCurrentDate(subDays(currentDate, 1))}
-                className="p-2 hover:bg-gray-100 rounded-lg"
+                className="p-2 text-[#16C79A] hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 rounded-xl transition-all duration-300"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <button
                 onClick={() => setCurrentDate(new Date())}
-                className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                className="px-4 py-2 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white rounded-xl hover:opacity-90 transition-all duration-300"
               >
                 Today
               </button>
               <button
                 onClick={() => setCurrentDate(addDays(currentDate, 1))}
-                className="p-2 hover:bg-gray-100 rounded-lg"
+                className="p-2 text-[#16C79A] hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 rounded-xl transition-all duration-300"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -81,13 +93,13 @@ const Schedule = () => {
           </div>
         </div>
 
-        <div className="p-4">
+        <div className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-24 gap-2">
             {/* Time column */}
             <div className="col-span-1">
               {timeSlots.map(time => (
-                <div key={time} className="h-12 border-b flex items-center justify-end pr-2">
-                  <span className="text-xs text-gray-500">{time}</span>
+                <div key={time} className="h-12 border-b border-[#16C79A]/20 flex items-center justify-end pr-2">
+                  <span className="text-xs text-[#16C79A]/80">{time}</span>
                 </div>
               ))}
             </div>
@@ -95,7 +107,7 @@ const Schedule = () => {
             {/* Schedule column */}
             <div className="col-span-23 relative">
               {timeSlots.map(time => (
-                <div key={time} className="h-12 border-b border-gray-200"></div>
+                <div key={time} className="h-12 border-b border-[#16C79A]/20"></div>
               ))}
 
               {/* Appointment blocks */}
@@ -107,22 +119,21 @@ const Schedule = () => {
                 return (
                   <div
                     key={appointment._id}
-                    className="absolute left-0 right-0 rounded-lg border shadow-sm cursor-pointer hover:shadow-md transition-shadow"
+                    className="absolute left-0 right-0 rounded-xl border shadow-lg cursor-pointer hover:shadow-xl transition-all duration-300"
                     style={{
                       top: `${topPosition}px`,
                       height: '96px', // 2 hours
-                      backgroundColor: getAppointmentColor(appointment.status)
                     }}
                     onClick={() => setSelectedAppointment(appointment)}
                   >
-                    <div className="p-2 h-full">
+                    <div className={`h-full rounded-xl p-3 ${getAppointmentColor(appointment.status)}`}>
                       <div className="flex items-start justify-between">
                         <div>
-                          <p className="font-medium text-sm">{appointment.patientId?.name}</p>
-                          <p className="text-xs text-gray-600">{appointment.time}</p>
+                          <p className="font-medium text-sm text-white">{appointment.patientId?.name}</p>
+                          <p className="text-xs text-[#16C79A]/80">{appointment.time}</p>
                         </div>
-                        <span className={`px-2 py-1 rounded text-xs font-medium ${
-                          appointment.status === 'approved' ? 'bg-green-100 text-green-800' :
+                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                          appointment.status === 'approved' ? 'bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 text-[#16C79A]' :
                           appointment.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
                           'bg-gray-100 text-gray-800'
                         }`}>
@@ -130,7 +141,7 @@ const Schedule = () => {
                         </span>
                       </div>
                       {appointment.symptoms && (
-                        <p className="text-xs mt-1 truncate">{appointment.symptoms}</p>
+                        <p className="text-xs mt-2 text-[#16C79A]/70 line-clamp-1">{appointment.symptoms}</p>
                       )}
                     </div>
                   </div>
@@ -142,20 +153,20 @@ const Schedule = () => {
           {/* Legend */}
           <div className="mt-6 flex flex-wrap gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-green-500 rounded"></div>
-              <span className="text-sm">Approved</span>
+              <div className="w-4 h-4 bg-gradient-to-r from-[#16C79A] to-[#11698E] rounded"></div>
+              <span className="text-sm text-white">Approved</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-yellow-500 rounded"></div>
-              <span className="text-sm">Pending</span>
+              <div className="w-4 h-4 bg-gradient-to-r from-yellow-500 to-amber-500 rounded"></div>
+              <span className="text-sm text-white">Pending</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-blue-500 rounded"></div>
-              <span className="text-sm">Completed</span>
+              <div className="w-4 h-4 bg-gradient-to-r from-blue-500 to-indigo-500 rounded"></div>
+              <span className="text-sm text-white">Completed</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-gray-300 rounded"></div>
-              <span className="text-sm">Available Slot</span>
+              <div className="w-4 h-4 bg-gradient-to-r from-gray-500/30 to-gray-600/30 rounded"></div>
+              <span className="text-sm text-white">Available Slot</span>
             </div>
           </div>
         </div>
@@ -167,28 +178,31 @@ const Schedule = () => {
     const weekDates = getWeekDates()
 
     return (
-      <div className="bg-white rounded-lg shadow">
-        <div className="p-4 border-b">
+      <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-xl">
+        <div className="p-6 border-b border-[#16C79A]/20">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold">
-              Week {format(currentDate, 'w')} of {format(currentDate, 'yyyy')}
-            </h2>
+            <div className="flex items-center gap-3">
+              <CalendarDays className="h-6 w-6 text-[#16C79A]" />
+              <h2 className="text-xl font-bold text-white">
+                Week {format(currentDate, 'w')} of {format(currentDate, 'yyyy')}
+              </h2>
+            </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setCurrentDate(subDays(currentDate, 7))}
-                className="p-2 hover:bg-gray-100 rounded-lg"
+                className="p-2 text-[#16C79A] hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 rounded-xl transition-all duration-300"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <button
                 onClick={() => setCurrentDate(new Date())}
-                className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                className="px-4 py-2 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white rounded-xl hover:opacity-90 transition-all duration-300"
               >
                 This Week
               </button>
               <button
                 onClick={() => setCurrentDate(addDays(currentDate, 7))}
-                className="p-2 hover:bg-gray-100 rounded-lg"
+                className="p-2 text-[#16C79A] hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 rounded-xl transition-all duration-300"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -199,43 +213,43 @@ const Schedule = () => {
         <div className="overflow-x-auto">
           <div className="min-w-[800px]">
             {/* Weekday headers */}
-            <div className="grid grid-cols-8 border-b">
-              <div className="p-3 border-r font-medium">Time</div>
+            <div className="grid grid-cols-8 border-b border-[#16C79A]/20">
+              <div className="p-4 border-r border-[#16C79A]/20 font-medium text-white bg-gradient-to-r from-[#11698E]/20 to-[#19456B]/20">Time</div>
               {weekDates.map(date => (
-                <div key={date.toString()} className="p-3 text-center border-r">
-                  <p className="font-medium">{format(date, 'EEE')}</p>
-                  <p className="text-sm text-gray-600">{format(date, 'd')}</p>
+                <div key={date.toString()} className="p-4 text-center border-r border-[#16C79A]/20 bg-gradient-to-r from-[#11698E]/20 to-[#19456B]/20">
+                  <p className="font-medium text-white">{format(date, 'EEE')}</p>
+                  <p className="text-sm text-[#16C79A]/80">{format(date, 'd')}</p>
                 </div>
               ))}
             </div>
 
             {/* Time slots */}
             {['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'].map(time => (
-              <div key={time} className="grid grid-cols-8 border-b">
-                <div className="p-3 border-r text-sm text-gray-600">{time}</div>
+              <div key={time} className="grid grid-cols-8 border-b border-[#16C79A]/10">
+                <div className="p-4 border-r border-[#16C79A]/10 text-sm text-[#16C79A]/80 bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10">{time}</div>
                 {weekDates.map(date => {
                   const dayAppointments = getAppointmentsForDate(date)
                   const appointment = dayAppointments.find(apt => apt.time === time)
                   
                   return (
-                    <div key={date.toString()} className="p-3 border-r min-h-[80px]">
+                    <div key={date.toString()} className="p-4 border-r border-[#16C79A]/10 min-h-[80px] bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10">
                       {appointment ? (
                         <div
-                          className={`p-2 rounded text-sm cursor-pointer ${
-                            appointment.status === 'approved' ? 'bg-green-50 border border-green-200' :
-                            appointment.status === 'pending' ? 'bg-yellow-50 border border-yellow-200' :
-                            'bg-gray-50 border border-gray-200'
+                          className={`p-3 rounded-xl cursor-pointer transition-all duration-300 hover:shadow-lg ${
+                            appointment.status === 'approved' ? getAppointmentColor('approved') :
+                            appointment.status === 'pending' ? getAppointmentColor('pending') :
+                            getAppointmentColor('completed')
                           }`}
                           onClick={() => setSelectedAppointment(appointment)}
                         >
-                          <p className="font-medium truncate">{appointment.patientId?.name}</p>
-                          <p className="text-xs text-gray-600">{appointment.time}</p>
-                          <span className="text-xs px-1 rounded bg-white">
+                          <p className="font-medium text-white truncate">{appointment.patientId?.name}</p>
+                          <p className="text-xs text-[#16C79A]/80">{appointment.time}</p>
+                          <span className="text-xs px-2 py-1 mt-1 rounded-full bg-white/20 text-white">
                             {appointment.status}
                           </span>
                         </div>
                       ) : (
-                        <div className="text-center text-gray-400 text-sm py-4">
+                        <div className="text-center text-[#16C79A]/50 text-sm py-6">
                           Available
                         </div>
                       )}
@@ -250,51 +264,45 @@ const Schedule = () => {
     )
   }
 
-  const getAppointmentColor = (status) => {
-    switch (status) {
-      case 'approved': return 'bg-green-50 border-green-200'
-      case 'pending': return 'bg-yellow-50 border-yellow-200'
-      case 'completed': return 'bg-blue-50 border-blue-200'
-      default: return 'bg-gray-50 border-gray-200'
-    }
-  }
-
   const AppointmentModal = ({ appointment, onClose }) => {
     if (!appointment) return null
 
     return (
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-        <div className="bg-white rounded-lg shadow-xl max-w-md w-full">
+      <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-2xl max-w-md w-full">
           <div className="p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold">Appointment Details</h3>
-              <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <Calendar className="h-6 w-6 text-[#16C79A]" />
+                <h3 className="text-lg font-bold text-white">Appointment Details</h3>
+              </div>
+              <button onClick={onClose} className="text-[#16C79A] hover:text-white transition-colors">
                 ✕
               </button>
             </div>
 
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="bg-blue-100 p-2 rounded-full">
-                  <User className="h-5 w-5 text-blue-600" />
+                <div className="bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 p-3 rounded-xl">
+                  <User className="h-5 w-5 text-[#16C79A]" />
                 </div>
                 <div>
-                  <p className="font-semibold">{appointment.patientId?.name}</p>
-                  <p className="text-sm text-gray-600">{appointment.patientId?.email}</p>
+                  <p className="font-semibold text-white">{appointment.patientId?.name}</p>
+                  <p className="text-sm text-[#16C79A]/80">{appointment.patientId?.email}</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-sm text-gray-500">Date & Time</p>
-                  <p className="font-medium">
+                <div className="bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 p-3 rounded-xl">
+                  <p className="text-sm text-[#16C79A]/80">Date & Time</p>
+                  <p className="font-medium text-white">
                     {format(new Date(appointment.date), 'MMM d, yyyy')} at {appointment.time}
                   </p>
                 </div>
-                <div>
-                  <p className="text-sm text-gray-500">Status</p>
-                  <span className={`px-2 py-1 rounded text-xs font-medium ${
-                    appointment.status === 'approved' ? 'bg-green-100 text-green-800' :
+                <div className="bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 p-3 rounded-xl">
+                  <p className="text-sm text-[#16C79A]/80">Status</p>
+                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                    appointment.status === 'approved' ? 'bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 text-[#16C79A]' :
                     appointment.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
                     'bg-gray-100 text-gray-800'
                   }`}>
@@ -304,32 +312,31 @@ const Schedule = () => {
               </div>
 
               {appointment.symptoms && (
-                <div>
-                  <p className="text-sm text-gray-500">Symptoms</p>
-                  <p className="font-medium">{appointment.symptoms}</p>
+                <div className="bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 p-3 rounded-xl">
+                  <p className="text-sm text-[#16C79A]/80">Symptoms</p>
+                  <p className="font-medium text-white">{appointment.symptoms}</p>
                 </div>
               )}
 
               {appointment.notes && (
-                <div>
-                  <p className="text-sm text-gray-500">Doctor Notes</p>
-                  <p className="font-medium">{appointment.notes}</p>
+                <div className="bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 p-3 rounded-xl">
+                  <p className="text-sm text-[#16C79A]/80">Doctor Notes</p>
+                  <p className="font-medium text-white">{appointment.notes}</p>
                 </div>
               )}
 
-              <div>
-                <p className="text-sm text-gray-500">Contact</p>
-                <p className="font-medium">{appointment.patientId?.phone || 'Not provided'}</p>
+              <div className="bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 p-3 rounded-xl">
+                <p className="text-sm text-[#16C79A]/80">Contact</p>
+                <p className="font-medium text-white">{appointment.patientId?.phone || 'Not provided'}</p>
               </div>
             </div>
 
             <div className="mt-6 flex gap-3">
               <button
                 onClick={() => {
-                  // Navigate to appointments page with filter
                   window.location.href = `/appointments?id=${appointment._id}`
                 }}
-                className="flex-1 px-4 py-2 border border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50"
+                className="flex-1 px-4 py-3 border border-[#16C79A] text-[#16C79A] rounded-xl hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 transition-all duration-300"
               >
                 View Full Details
               </button>
@@ -340,7 +347,7 @@ const Schedule = () => {
                     onClose()
                     fetchAppointments()
                   }}
-                  className="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
+                  className="flex-1 px-4 py-3 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white rounded-xl hover:opacity-90 transition-all duration-300"
                 >
                   Approve
                 </button>
@@ -355,23 +362,23 @@ const Schedule = () => {
   if (loading) return <LoadingSpinner />
 
   return (
-    <div className="p-6">
+    <div className="p-6 bg-gradient-to-br from-[#19456B] to-[#0d2c4a] min-h-screen">
       <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Schedule</h1>
-          <p className="text-gray-500">View and manage your appointment schedule</p>
+          <h1 className="text-3xl font-bold text-white">Schedule</h1>
+          <p className="text-[#16C79A]/80">View and manage your appointment schedule</p>
         </div>
 
         <div className="flex items-center gap-4">
-          <div className="flex bg-gray-100 rounded-lg p-1">
+          <div className="flex bg-gradient-to-r from-[#11698E]/20 to-[#19456B]/20 rounded-xl p-1 border border-[#16C79A]/20">
             {['day', 'week'].map(mode => (
               <button
                 key={mode}
                 onClick={() => setViewMode(mode)}
-                className={`px-4 py-2 rounded capitalize ${
+                className={`px-4 py-2 rounded-xl capitalize transition-all duration-300 ${
                   viewMode === mode
-                    ? 'bg-white shadow'
-                    : 'hover:bg-gray-200'
+                    ? 'bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white shadow-lg'
+                    : 'text-[#16C79A] hover:text-white'
                 }`}
               >
                 {mode}
@@ -381,7 +388,7 @@ const Schedule = () => {
 
           <button
             onClick={() => window.location.href = '/availability'}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            className="flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white rounded-xl hover:opacity-90 transition-all duration-300"
           >
             <Plus className="h-4 w-4" />
             Set Availability
@@ -399,44 +406,44 @@ const Schedule = () => {
 
       {/* Quick Stats */}
       <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white rounded-lg shadow p-6">
+        <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-xl p-6">
           <div className="flex items-center gap-3">
-            <div className="bg-green-100 p-3 rounded-full">
-              <Calendar className="h-6 w-6 text-green-600" />
+            <div className="bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 p-3 rounded-xl">
+              <Calendar className="h-6 w-6 text-[#16C79A]" />
             </div>
             <div>
-              <p className="text-2xl font-bold">
+              <p className="text-2xl font-bold text-white">
                 {appointments.filter(a => a.status === 'approved').length}
               </p>
-              <p className="text-gray-500">Approved Appointments</p>
+              <p className="text-[#16C79A]/80">Approved Appointments</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow p-6">
+        <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-xl p-6">
           <div className="flex items-center gap-3">
-            <div className="bg-yellow-100 p-3 rounded-full">
-              <Clock className="h-6 w-6 text-yellow-600" />
+            <div className="bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 p-3 rounded-xl">
+              <Clock className="h-6 w-6 text-[#16C79A]" />
             </div>
             <div>
-              <p className="text-2xl font-bold">
+              <p className="text-2xl font-bold text-white">
                 {getAppointmentsForDate(new Date()).length}
               </p>
-              <p className="text-gray-500">Today's Appointments</p>
+              <p className="text-[#16C79A]/80">Today's Appointments</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow p-6">
+        <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-xl p-6">
           <div className="flex items-center gap-3">
-            <div className="bg-blue-100 p-3 rounded-full">
-              <Edit className="h-6 w-6 text-blue-600" />
+            <div className="bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 p-3 rounded-xl">
+              <Activity className="h-6 w-6 text-[#16C79A]" />
             </div>
             <div>
-              <p className="text-2xl font-bold">
+              <p className="text-2xl font-bold text-white">
                 {appointments.filter(a => a.status === 'pending').length}
               </p>
-              <p className="text-gray-500">Pending Approval</p>
+              <p className="text-[#16C79A]/80">Pending Approval</p>
             </div>
           </div>
         </div>

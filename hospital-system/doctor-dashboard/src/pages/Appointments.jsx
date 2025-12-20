@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react'
-import { Calendar, Filter, Search, Download, RefreshCw } from 'lucide-react'
+import { Calendar, Filter, Search, Download, RefreshCw, User, Clock, AlertCircle } from 'lucide-react'
 import { appointmentService } from '../services/appointmentService'
-import AppointmentList from '../components/appointments/AppointmentList'
-import AppointmentFilters from '../components/appointments/AppointmentFilters'
 import LoadingSpinner from '../components/common/LoadingSpinner'
 import ErrorMessage from '../components/common/ErrorMessage'
 import { toast } from 'react-toastify'
@@ -35,7 +33,6 @@ const Appointments = () => {
       setError(null)
       const response = await appointmentService.getDoctorAppointments()
       
-      // Handle different response formats
       let appointmentsData = []
       if (Array.isArray(response)) {
         appointmentsData = response
@@ -44,7 +41,6 @@ const Appointments = () => {
       } else if (response && response.appointments) {
         appointmentsData = response.appointments
       } else {
-        // Fallback to mock data
         appointmentsData = getMockAppointments()
       }
       
@@ -52,7 +48,6 @@ const Appointments = () => {
     } catch (error) {
       console.error('Error fetching appointments:', error)
       setError('Failed to load appointments. Please try again.')
-      // Use mock data as fallback
       setAppointments(getMockAppointments())
     } finally {
       setLoading(false)
@@ -69,7 +64,7 @@ const Appointments = () => {
           email: 'john@example.com',
           phone: '+252 61 123 4567'
         },
-        date: new Date(Date.now() + 86400000), // Tomorrow
+        date: new Date(Date.now() + 86400000),
         time: '10:00',
         status: 'pending',
         symptoms: 'Headache and fever',
@@ -84,7 +79,7 @@ const Appointments = () => {
           email: 'sarah@example.com',
           phone: '+252 61 234 5678'
         },
-        date: new Date(Date.now() + 172800000), // Day after tomorrow
+        date: new Date(Date.now() + 172800000),
         time: '14:00',
         status: 'approved',
         symptoms: 'Regular checkup',
@@ -99,7 +94,7 @@ const Appointments = () => {
           email: 'michael@example.com',
           phone: '+252 61 345 6789'
         },
-        date: new Date(Date.now() + 259200000), // 3 days
+        date: new Date(Date.now() + 259200000),
         time: '11:30',
         status: 'pending',
         symptoms: 'Back pain',
@@ -114,7 +109,7 @@ const Appointments = () => {
           email: 'emily@example.com',
           phone: '+252 61 456 7890'
         },
-        date: new Date(Date.now() - 86400000), // Yesterday
+        date: new Date(Date.now() - 86400000),
         time: '15:00',
         status: 'completed',
         symptoms: 'Cough and cold',
@@ -142,7 +137,6 @@ const Appointments = () => {
   const filterAppointments = () => {
     let filtered = [...appointments]
 
-    // Apply search filter
     if (searchTerm) {
       filtered = filtered.filter(apt =>
         apt.patientId?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -151,12 +145,10 @@ const Appointments = () => {
       )
     }
 
-    // Apply status filter
     if (filters.status !== 'all') {
       filtered = filtered.filter(apt => apt.status === filters.status)
     }
 
-    // Apply date filter
     if (filters.date) {
       const filterDate = new Date(filters.date).toDateString()
       filtered = filtered.filter(apt =>
@@ -164,7 +156,6 @@ const Appointments = () => {
       )
     }
 
-    // Apply sorting
     filtered.sort((a, b) => {
       const dateA = new Date(a.date)
       const dateB = new Date(b.date)
@@ -191,7 +182,6 @@ const Appointments = () => {
       await appointmentService.updateAppointmentStatus(id, status)
       toast.success(`Appointment ${status} successfully`)
       
-      // Update local state
       setAppointments(prev =>
         prev.map(apt =>
           apt._id === id ? { ...apt, status } : apt
@@ -238,7 +228,6 @@ const Appointments = () => {
     toast.success('Appointments exported successfully')
   }
 
-  // Pagination
   const totalPages = Math.ceil(filteredAppointments.length / itemsPerPage)
   const startIndex = (currentPage - 1) * itemsPerPage
   const paginatedAppointments = filteredAppointments.slice(
@@ -246,27 +235,49 @@ const Appointments = () => {
     startIndex + itemsPerPage
   )
 
+  const getStatusBadge = (status) => {
+    const baseClasses = "px-3 py-1 rounded-full text-xs font-medium"
+    switch(status) {
+      case 'approved': return <span className={`${baseClasses} bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 text-[#16C79A]`}>Approved</span>;
+      case 'pending': return <span className={`${baseClasses} bg-yellow-100 text-yellow-800`}>Pending</span>;
+      case 'completed': return <span className={`${baseClasses} bg-green-100 text-green-800`}>Completed</span>;
+      case 'cancelled': return <span className={`${baseClasses} bg-red-100 text-red-800`}>Cancelled</span>;
+      default: return <span className={`${baseClasses} bg-gray-100 text-gray-800`}>{status}</span>;
+    }
+  }
+
+  const formatDate = (dateString) => {
+    if (!dateString) return 'N/A';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', { 
+      weekday: 'short',
+      month: 'short', 
+      day: 'numeric',
+      year: 'numeric'
+    });
+  }
+
   if (loading) return <LoadingSpinner />
 
   return (
-    <div className="p-6">
+    <div className="p-6 bg-gradient-to-br from-[#19456B] to-[#0d2c4a] min-h-screen">
       <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Appointments</h1>
-          <p className="text-gray-500">Manage and view all patient appointments</p>
+          <h1 className="text-3xl font-bold text-white">Appointments</h1>
+          <p className="text-[#16C79A]/80">Manage and view all patient appointments</p>
         </div>
         
         <div className="flex items-center gap-3">
           <button
             onClick={fetchAppointments}
-            className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
+            className="flex items-center gap-2 px-4 py-3 border border-[#16C79A]/30 text-[#16C79A] rounded-xl hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 transition-all duration-300"
           >
             <RefreshCw className="h-4 w-4" />
             Refresh
           </button>
           <button
             onClick={exportToCSV}
-            className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
+            className="flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl hover:opacity-90 transition-all duration-300"
           >
             <Download className="h-4 w-4" />
             Export CSV
@@ -274,33 +285,33 @@ const Appointments = () => {
         </div>
       </div>
 
-      {/* Error Message */}
       {error && (
-        <ErrorMessage 
-          message={error} 
-          type="error"
-          onDismiss={() => setError(null)}
-          className="mb-6"
-        />
+        <div className="mb-6">
+          <ErrorMessage 
+            message={error} 
+            type="error"
+            onDismiss={() => setError(null)}
+          />
+        </div>
       )}
 
       {/* Filters */}
-      <div className="bg-white rounded-lg shadow mb-6">
-        <div className="p-4 border-b">
+      <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-xl mb-6">
+        <div className="p-6 border-b border-[#16C79A]/20">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4 flex-1">
-              <div className="flex items-center gap-2 text-gray-500">
+              <div className="flex items-center gap-2 text-[#16C79A]">
                 <Filter className="h-5 w-5" />
                 <span className="font-medium">Filters</span>
               </div>
               
               <div className="flex-1 max-w-md">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-[#16C79A]/60" />
                   <input
                     type="text"
                     placeholder="Search by patient name, email or phone..."
-                    className="w-full pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full pl-10 pr-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-xl text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
@@ -310,41 +321,77 @@ const Appointments = () => {
           </div>
         </div>
 
-        <div className="p-4">
-          <AppointmentFilters
-            filters={filters}
-            onFilterChange={(newFilters) => setFilters(newFilters)}
-          />
+        <div className="p-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-[#16C79A]/80 mb-2">Status</label>
+              <select
+                className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
+                value={filters.status}
+                onChange={(e) => setFilters({...filters, status: e.target.value})}
+              >
+                <option value="all" className="bg-[#0d2c4a]">All Status</option>
+                <option value="pending" className="bg-[#0d2c4a]">Pending</option>
+                <option value="approved" className="bg-[#0d2c4a]">Approved</option>
+                <option value="completed" className="bg-[#0d2c4a]">Completed</option>
+                <option value="cancelled" className="bg-[#0d2c4a]">Cancelled</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-[#16C79A]/80 mb-2">Date</label>
+              <input
+                type="date"
+                className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
+                value={filters.date}
+                onChange={(e) => setFilters({...filters, date: e.target.value})}
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-[#16C79A]/80 mb-2">Sort By</label>
+              <select
+                className="w-full px-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
+                value={filters.sortBy}
+                onChange={(e) => setFilters({...filters, sortBy: e.target.value})}
+              >
+                <option value="date_desc" className="bg-[#0d2c4a]">Date (Newest First)</option>
+                <option value="date_asc" className="bg-[#0d2c4a]">Date (Oldest First)</option>
+                <option value="name_asc" className="bg-[#0d2c4a]">Name (A-Z)</option>
+                <option value="name_desc" className="bg-[#0d2c4a]">Name (Z-A)</option>
+              </select>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Appointments List */}
-      <div className="bg-white rounded-lg shadow">
-        <div className="p-4 border-b">
+      <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-xl">
+        <div className="p-6 border-b border-[#16C79A]/20">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-gray-500" />
-              <span className="font-medium">
+              <Calendar className="h-5 w-5 text-[#16C79A]" />
+              <span className="font-medium text-white">
                 {filteredAppointments.length} appointment{filteredAppointments.length !== 1 ? 's' : ''} found
               </span>
             </div>
             
             <div className="flex items-center gap-4">
-              <span className="text-sm text-gray-500">
+              <span className="text-sm text-[#16C79A]/80">
                 Page {currentPage} of {totalPages || 1}
               </span>
               <div className="flex gap-2">
                 <button
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}
-                  className="px-3 py-1 border rounded disabled:opacity-50 hover:bg-gray-50"
+                  className="px-3 py-1 border border-[#16C79A]/30 rounded-lg text-[#16C79A] disabled:opacity-50 hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 transition-all"
                 >
                   Previous
                 </button>
                 <button
                   onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                   disabled={currentPage === totalPages}
-                  className="px-3 py-1 border rounded disabled:opacity-50 hover:bg-gray-50"
+                  className="px-3 py-1 border border-[#16C79A]/30 rounded-lg text-[#16C79A] disabled:opacity-50 hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 transition-all"
                 >
                   Next
                 </button>
@@ -353,12 +400,12 @@ const Appointments = () => {
           </div>
         </div>
 
-        <div className="p-4">
+        <div className="p-6">
           {filteredAppointments.length === 0 ? (
             <div className="text-center py-12">
-              <Calendar className="h-16 w-16 text-gray-300 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-500">No appointments found</h3>
-              <p className="text-gray-400">
+              <Calendar className="h-16 w-16 text-[#16C79A]/30 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-white">No appointments found</h3>
+              <p className="text-[#16C79A]/70">
                 {searchTerm || filters.status !== 'all' || filters.date
                   ? 'Try adjusting your filters'
                   : 'No appointments scheduled yet'
@@ -370,7 +417,7 @@ const Appointments = () => {
                     setSearchTerm('')
                     setFilters({ status: 'all', date: '', sortBy: 'date_desc' })
                   }}
-                  className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                  className="mt-4 px-6 py-3 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white rounded-xl hover:opacity-90 transition-all"
                 >
                   Clear Filters
                 </button>
@@ -378,26 +425,96 @@ const Appointments = () => {
             </div>
           ) : (
             <>
-              <AppointmentList
-                appointments={paginatedAppointments}
-                onStatusUpdate={handleStatusUpdate}
-                showActions
-              />
+              <div className="space-y-4">
+                {paginatedAppointments.map((appointment) => {
+                  const isToday = new Date(appointment.date).toDateString() === new Date().toDateString();
+                  
+                  return (
+                    <div 
+                      key={appointment._id} 
+                      className={`bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 p-4 rounded-xl border border-[#16C79A]/20 hover:from-[#11698E]/20 hover:to-[#19456B]/20 transition-all duration-300 ${isToday ? 'border-[#16C79A]/40' : ''}`}
+                    >
+                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div className="flex items-center gap-4">
+                          <div className="w-12 h-12 bg-gradient-to-br from-[#16C79A] to-[#11698E] rounded-full flex items-center justify-center text-white font-bold">
+                            {appointment.patientId?.name?.charAt(0).toUpperCase() || 'P'}
+                          </div>
+                          <div>
+                            <h3 className="font-semibold text-white">{appointment.patientId?.name}</h3>
+                            <div className="flex items-center gap-4 mt-2">
+                              <div className="flex items-center gap-2 text-sm">
+                                <User className="h-4 w-4 text-[#16C79A]/60" />
+                                <span className="text-[#16C79A]/80">{appointment.patientId?.phone || 'N/A'}</span>
+                              </div>
+                              <div className="flex items-center gap-2 text-sm">
+                                <Clock className="h-4 w-4 text-[#16C79A]/60" />
+                                <span className="text-[#16C79A]/80">
+                                  {formatDate(appointment.date)} at {appointment.time}
+                                </span>
+                              </div>
+                              {isToday && (
+                                <span className="px-2 py-1 bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 text-[#16C79A] text-xs rounded-full">
+                                  Today
+                                </span>
+                              )}
+                            </div>
+                            {appointment.symptoms && (
+                              <p className="text-sm text-[#16C79A]/70 mt-2">
+                                <AlertCircle className="h-3 w-3 inline mr-1" />
+                                {appointment.symptoms}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                        
+                        <div className="flex items-center gap-4">
+                          {getStatusBadge(appointment.status)}
+                          
+                          <div className="flex gap-2">
+                            {appointment.status === 'pending' && (
+                              <>
+                                <button
+                                  onClick={() => handleStatusUpdate(appointment._id, 'approved')}
+                                  className="px-3 py-1 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white text-sm rounded-lg hover:opacity-90 transition-all"
+                                >
+                                  Approve
+                                </button>
+                                <button
+                                  onClick={() => handleStatusUpdate(appointment._id, 'cancelled')}
+                                  className="px-3 py-1 bg-gradient-to-r from-red-500 to-red-600 text-white text-sm rounded-lg hover:opacity-90 transition-all"
+                                >
+                                  Cancel
+                                </button>
+                              </>
+                            )}
+                            {appointment.status === 'approved' && (
+                              <button
+                                onClick={() => handleStatusUpdate(appointment._id, 'completed')}
+                                className="px-3 py-1 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-sm rounded-lg hover:opacity-90 transition-all"
+                              >
+                                Mark Complete
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
               
-              {/* Pagination Footer */}
               {totalPages > 1 && (
-                <div className="mt-6 pt-4 border-t flex justify-center">
+                <div className="mt-6 pt-4 border-t border-[#16C79A]/20 flex justify-center">
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setCurrentPage(1)}
                       disabled={currentPage === 1}
-                      className="px-3 py-1 border rounded disabled:opacity-50 hover:bg-gray-50"
+                      className="px-3 py-1 border border-[#16C79A]/30 rounded-lg text-[#16C79A] disabled:opacity-50 hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 transition-all"
                     >
                       First
                     </button>
                     
                     {[...Array(totalPages)].map((_, index) => {
-                      // Show limited page numbers
                       const pageNumber = index + 1
                       if (
                         pageNumber === 1 ||
@@ -408,10 +525,10 @@ const Appointments = () => {
                           <button
                             key={index}
                             onClick={() => setCurrentPage(pageNumber)}
-                            className={`px-3 py-1 rounded ${
+                            className={`px-3 py-1 rounded-lg transition-all ${
                               currentPage === pageNumber
-                                ? 'bg-blue-600 text-white'
-                                : 'border hover:bg-gray-50'
+                                ? 'bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white'
+                                : 'border border-[#16C79A]/30 text-[#16C79A] hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10'
                             }`}
                           >
                             {pageNumber}
@@ -421,7 +538,7 @@ const Appointments = () => {
                         pageNumber === currentPage - 2 ||
                         pageNumber === currentPage + 2
                       ) {
-                        return <span key={index} className="px-2">...</span>
+                        return <span key={index} className="px-2 text-[#16C79A]">...</span>
                       }
                       return null
                     })}
@@ -429,7 +546,7 @@ const Appointments = () => {
                     <button
                       onClick={() => setCurrentPage(totalPages)}
                       disabled={currentPage === totalPages}
-                      className="px-3 py-1 border rounded disabled:opacity-50 hover:bg-gray-50"
+                      className="px-3 py-1 border border-[#16C79A]/30 rounded-lg text-[#16C79A] disabled:opacity-50 hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 transition-all"
                     >
                       Last
                     </button>

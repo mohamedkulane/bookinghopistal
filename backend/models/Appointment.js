@@ -26,7 +26,7 @@ const appointmentSchema = new mongoose.Schema({
     },
     amount: {
         type: Number,
-        default: 50
+        default: 20
     },
     paymentStatus: {
         type: String,

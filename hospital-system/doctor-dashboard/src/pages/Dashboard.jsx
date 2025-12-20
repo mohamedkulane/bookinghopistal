@@ -7,7 +7,11 @@ import {
   CheckCircle,
   XCircle,
   AlertCircle,
-  Calendar
+  Calendar,
+  Bell,
+  User,
+  Activity,
+  Stethoscope
 } from 'lucide-react'
 import { appointmentService } from '../services/appointmentService'
 import { useAuth } from '../contexts/AuthContext'
@@ -94,35 +98,35 @@ const Dashboard = () => {
       title: 'Today',
       value: stats.today,
       icon: CalendarDays,
-      color: 'bg-blue-500',
+      color: 'from-[#16C79A] to-[#11698E]',
       link: '/appointments?filter=today'
     },
     {
       title: 'Upcoming',
       value: stats.upcoming,
       icon: Clock,
-      color: 'bg-green-500',
+      color: 'from-green-500 to-emerald-600',
       link: '/appointments?filter=upcoming'
     },
     {
       title: 'Pending',
       value: stats.pending,
       icon: AlertCircle,
-      color: 'bg-yellow-500',
+      color: 'from-yellow-500 to-amber-600',
       link: '/appointments?status=pending'
     },
     {
       title: 'Approved',
       value: stats.approved,
       icon: CheckCircle,
-      color: 'bg-green-500',
+      color: 'from-[#16C79A] to-[#11698E]',
       link: '/appointments?status=approved'
     },
     {
       title: 'Cancelled',
       value: stats.cancelled,
       icon: XCircle,
-      color: 'bg-red-500',
+      color: 'from-red-500 to-red-600',
       link: '/appointments?status=cancelled'
     }
   ]
@@ -131,12 +135,13 @@ const Dashboard = () => {
   
   if (error) {
     return (
-      <div className="p-6">
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
-          <p className="text-red-700">{error}</p>
+      <div className="p-6 bg-gradient-to-br from-[#19456B] to-[#0d2c4a] min-h-screen">
+        <div className="bg-gradient-to-r from-red-900/30 to-red-800/30 border border-red-700/50 rounded-xl p-6 text-center">
+          <h2 className="text-xl font-bold text-red-300 mb-4">Error Loading Dashboard</h2>
+          <p className="text-red-200 mb-6">{error}</p>
           <button
             onClick={fetchDashboardData}
-            className="mt-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
+            className="px-6 py-3 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white rounded-xl hover:opacity-90 transition-all"
           >
             Retry
           </button>
@@ -146,17 +151,23 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="p-6">
-          {/* Welcome Banner */}
-      <div className="mb-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl p-6 text-white">
-        <h1 className="text-2xl font-bold mb-2">
-          Welcome back, Dr. {user?.name}!
-        </h1>
-        <p className="opacity-90">
-          You have {stats.today} appointment{stats.today !== 1 ? 's' : ''} today
-        </p>
+    <div className="p-6 bg-gradient-to-br from-[#19456B] to-[#0d2c4a] min-h-screen">
+      {/* Welcome Banner */}
+      <div className="mb-8 bg-gradient-to-r from-[#16C79A] to-[#11698E] rounded-2xl p-8 text-white shadow-xl">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold mb-3">
+              Welcome back, Dr. {user?.name}!
+            </h1>
+            <p className="text-lg opacity-90">
+              You have <span className="font-bold">{stats.today}</span> appointment{stats.today !== 1 ? 's' : ''} scheduled for today
+            </p>
+          </div>
+          <div className="p-4 rounded-xl bg-white/20">
+            <Stethoscope className="h-12 w-12" />
+          </div>
+        </div>
       </div>
-
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
@@ -164,14 +175,14 @@ const Dashboard = () => {
           <Link
             key={index}
             to={stat.link}
-            className="bg-white rounded-lg shadow p-4 hover:shadow-md transition-shadow"
+            className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl p-6 text-white shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-500"
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">{stat.title}</p>
+                <p className="text-sm text-[#16C79A]/80">{stat.title}</p>
                 <p className="text-2xl font-bold mt-1">{stat.value}</p>
               </div>
-              <div className={`${stat.color} p-3 rounded-full`}>
+              <div className={`bg-gradient-to-br ${stat.color} p-3 rounded-xl shadow-lg`}>
                 <stat.icon className="h-6 w-6 text-white" />
               </div>
             </div>
@@ -180,83 +191,173 @@ const Dashboard = () => {
       </div>
 
       {/* Today's Schedule */}
-      <div className="bg-white rounded-lg shadow mb-8">
-        <div className="p-6 border-b">
+      <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-xl mb-8">
+        <div className="p-6 border-b border-[#16C79A]/20">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold flex items-center gap-2">
-              <Calendar className="h-5 w-5" />
-              Today's Schedule
-            </h2>
+            <div className="flex items-center gap-3">
+              <Calendar className="h-6 w-6 text-[#16C79A]" />
+              <h2 className="text-xl font-semibold text-white">
+                Today's Schedule
+              </h2>
+            </div>
             <Link
               to="/schedule"
-              className="text-blue-600 hover:text-blue-800 text-sm font-medium"
+              className="text-[#16C79A] hover:text-white text-sm font-medium transition-colors"
             >
-              View Full Schedule
+              View Full Schedule →
             </Link>
           </div>
         </div>
         
         <div className="p-6">
           {todayAppointments.length > 0 ? (
-            <AppointmentList appointments={todayAppointments} showActions />
+            <div className="space-y-4">
+              {todayAppointments.slice(0, 5).map((appointment) => (
+                <div key={appointment._id} className="bg-gradient-to-r from-[#11698E]/10 to-[#19456B]/10 p-4 rounded-xl border border-[#16C79A]/20 hover:from-[#11698E]/20 hover:to-[#19456B]/20 transition-all duration-300">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="font-medium text-white">{appointment.patientId?.name}</h3>
+                      <p className="text-sm text-[#16C79A]/80">{appointment.time} • {appointment.symptoms?.slice(0, 50)}...</p>
+                    </div>
+                    <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                      appointment.status === 'approved' ? 'bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 text-[#16C79A]' :
+                      appointment.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                      'bg-red-100 text-red-800'
+                    }`}>
+                      {appointment.status}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
           ) : (
             <div className="text-center py-8">
-              <Calendar className="h-12 w-12 text-gray-300 mx-auto mb-3" />
-              <p className="text-gray-500">No appointments scheduled for today</p>
+              <Calendar className="h-16 w-16 text-[#16C79A]/30 mx-auto mb-4" />
+              <p className="text-gray-300">No appointments scheduled for today</p>
+              <Link 
+                to="/availability" 
+                className="inline-block mt-4 text-[#16C79A] hover:text-white transition-colors"
+              >
+                Set your availability
+              </Link>
             </div>
           )}
         </div>
       </div>
 
-      {/* Quick Actions */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white rounded-lg shadow p-6">
-          <h3 className="font-semibold mb-4">Quick Actions</h3>
-          <div className="space-y-3">
+      {/* Quick Actions & Notifications */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Quick Actions */}
+        <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-xl p-6">
+          <div className="flex items-center gap-3 mb-6">
+            <Activity className="h-6 w-6 text-[#16C79A]" />
+            <h3 className="text-lg font-semibold text-white">Quick Actions</h3>
+          </div>
+          <div className="space-y-4">
             <Link
               to="/availability"
-              className="flex items-center gap-2 text-blue-600 hover:text-blue-800"
+              className="flex items-center gap-3 p-3 rounded-xl hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 transition-all duration-300 group"
             >
-              <Clock className="h-4 w-4" />
-              Set Availability
+              <div className="p-2 rounded-lg bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 group-hover:scale-110 transition-transform">
+                <Clock className="h-4 w-4 text-[#16C79A]" />
+              </div>
+              <div>
+                <p className="font-medium text-white">Set Availability</p>
+                <p className="text-sm text-[#16C79A]/70">Update your working hours</p>
+              </div>
             </Link>
+            
             <Link
               to="/appointments"
-              className="flex items-center gap-2 text-blue-600 hover:text-blue-800"
+              className="flex items-center gap-3 p-3 rounded-xl hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 transition-all duration-300 group"
             >
-              <Calendar className="h-4 w-4" />
-              View All Appointments
+              <div className="p-2 rounded-lg bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 group-hover:scale-110 transition-transform">
+                <Calendar className="h-4 w-4 text-[#16C79A]" />
+              </div>
+              <div>
+                <p className="font-medium text-white">All Appointments</p>
+                <p className="text-sm text-[#16C79A]/70">View and manage appointments</p>
+              </div>
             </Link>
+            
             <Link
               to="/profile"
-              className="flex items-center gap-2 text-blue-600 hover:text-blue-800"
+              className="flex items-center gap-3 p-3 rounded-xl hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 transition-all duration-300 group"
             >
-              <Users className="h-4 w-4" />
-              Update Profile
+              <div className="p-2 rounded-lg bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20 group-hover:scale-110 transition-transform">
+                <User className="h-4 w-4 text-[#16C79A]" />
+              </div>
+              <div>
+                <p className="font-medium text-white">Update Profile</p>
+                <p className="text-sm text-[#16C79A]/70">Edit your professional details</p>
+              </div>
             </Link>
           </div>
         </div>
 
         {/* Notifications Preview */}
-        <div className="bg-white rounded-lg shadow p-6 md:col-span-2">
-          <h3 className="font-semibold mb-4">Recent Notifications</h3>
-          <div className="space-y-3">
-            <div className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg">
-              <div className="bg-blue-100 p-2 rounded-full">
-                <Calendar className="h-4 w-4 text-blue-600" />
-              </div>
-              <div>
-                <p className="font-medium">New Appointment Request</p>
-                <p className="text-sm text-gray-500">John Doe requested an appointment for tomorrow</p>
-                <p className="text-xs text-gray-400 mt-1">10 minutes ago</p>
-              </div>
+        <div className="bg-gradient-to-br from-[#19456B] to-[#0d2c4a] border border-[#16C79A]/20 rounded-2xl shadow-xl p-6 md:col-span-2">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              <Bell className="h-6 w-6 text-[#16C79A]" />
+              <h3 className="text-lg font-semibold text-white">Recent Notifications</h3>
             </div>
             <Link
               to="/notifications"
-              className="block text-center text-blue-600 hover:text-blue-800 text-sm font-medium mt-4"
+              className="text-[#16C79A] hover:text-white text-sm font-medium transition-colors"
             >
-              View All Notifications
+              View All →
             </Link>
+          </div>
+          
+          <div className="space-y-4">
+            <div className="bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 p-4 rounded-xl border border-[#16C79A]/20">
+              <div className="flex items-start gap-4">
+                <div className="p-2 rounded-lg bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20">
+                  <Calendar className="h-5 w-5 text-[#16C79A]" />
+                </div>
+                <div className="flex-1">
+                  <p className="font-medium text-white">New Appointment Request</p>
+                  <p className="text-sm text-[#16C79A]/80 mt-1">John Doe requested an appointment for tomorrow at 2:00 PM</p>
+                  <p className="text-xs text-[#16C79A]/60 mt-2">10 minutes ago</p>
+                </div>
+                <button className="px-3 py-1 bg-gradient-to-r from-[#16C79A] to-[#11698E] text-white text-xs rounded-lg hover:opacity-90 transition-all">
+                  Review
+                </button>
+              </div>
+            </div>
+            
+            <div className="bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 p-4 rounded-xl border border-[#16C79A]/20">
+              <div className="flex items-start gap-4">
+                <div className="p-2 rounded-lg bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20">
+                  <CheckCircle className="h-5 w-5 text-[#16C79A]" />
+                </div>
+                <div className="flex-1">
+                  <p className="font-medium text-white">Appointment Confirmed</p>
+                  <p className="text-sm text-[#16C79A]/80 mt-1">Sarah Johnson confirmed her appointment for today at 4:30 PM</p>
+                  <p className="text-xs text-[#16C79A]/60 mt-2">2 hours ago</p>
+                </div>
+              </div>
+            </div>
+            
+            <div className="bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 p-4 rounded-xl border border-[#16C79A]/20">
+              <div className="flex items-start gap-4">
+                <div className="p-2 rounded-lg bg-gradient-to-r from-[#16C79A]/20 to-[#11698E]/20">
+                  <AlertCircle className="h-5 w-5 text-[#16C79A]" />
+                </div>
+                <div className="flex-1">
+                  <p className="font-medium text-white">Schedule Reminder</p>
+                  <p className="text-sm text-[#16C79A]/80 mt-1">You have 3 pending appointment requests waiting for your review</p>
+                  <p className="text-xs text-[#16C79A]/60 mt-2">5 hours ago</p>
+                </div>
+                <Link 
+                  to="/appointments?status=pending" 
+                  className="px-3 py-1 bg-gradient-to-r from-yellow-500 to-amber-600 text-white text-xs rounded-lg hover:opacity-90 transition-all"
+                >
+                  Review Now
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </div>

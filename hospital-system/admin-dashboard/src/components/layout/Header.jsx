@@ -3,24 +3,18 @@ import { FaBell, FaSearch, FaCog, FaUserCircle } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 const Header = () => {
-  const [notifications] = useState([
-    { id: 1, title: 'New appointment booked', time: '2 min ago' },
-    { id: 2, title: 'System update available', time: '1 hour ago' },
-    { id: 3, title: 'New patient registered', time: '3 hours ago' },
-  ]);
-
   return (
-    <header className="bg-white shadow-sm border-b">
+    <header className="bg-gradient-to-r from-[#19456B] to-[#0d2c4a] border-b border-[#16C79A]/20">
       <div className="px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Search */}
           <div className="flex-1 max-w-xl">
             <div className="relative">
-              <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+              <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#16C79A]/60" />
               <input
                 type="text"
                 placeholder="Search patients, doctors, appointments..."
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-admin-blue"
+                className="w-full pl-10 pr-4 py-3 bg-[#0d2c4a] border border-[#16C79A]/20 rounded-lg text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16C79A]"
               />
             </div>
           </div>
@@ -29,29 +23,29 @@ const Header = () => {
           <div className="flex items-center gap-4">
             {/* Notifications */}
             <div className="relative">
-              <button className="p-2 hover:bg-gray-100 rounded-full relative">
-                <FaBell className="text-gray-600" />
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">
+              <button className="p-2 hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 rounded-full relative transition-all duration-300">
+                <FaBell className="text-[#16C79A]" />
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-red-500 to-red-600 text-white text-xs rounded-full flex items-center justify-center shadow-lg">
                   3
                 </span>
               </button>
             </div>
 
             {/* Settings */}
-            <button className="p-2 hover:bg-gray-100 rounded-full">
-             <Link to="/settings"><FaCog className="text-gray-600" /></Link> 
+            <button className="p-2 hover:bg-gradient-to-r from-[#16C79A]/10 to-[#11698E]/10 rounded-full transition-all duration-300">
+              <Link to="/settings">
+                <FaCog className="text-[#16C79A]" />
+              </Link>
             </button>
 
             {/* User Profile */}
             <div className="flex items-center gap-3">
-              <img
-                src="https://ui-avatars.com/api/?name=Admin&background=1e40af&color=fff&size=40"
-                alt="Admin"
-                className="w-10 h-10 rounded-full"
-              />
+              <div className="w-10 h-10 bg-gradient-to-br from-[#16C79A] to-[#11698E] text-white rounded-full flex items-center justify-center font-bold shadow-lg">
+                SA
+              </div>
               <div className="hidden md:block">
-                <p className="font-medium">System Admin</p>
-                <p className="text-xs text-gray-500">Administrator</p>
+                <p className="font-medium text-white">System Admin</p>
+                <p className="text-xs text-[#16C79A]/80">Administrator</p>
               </div>
             </div>
           </div>
